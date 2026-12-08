@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="zh" data-ui-view="settings">
+<head>
+<link rel="icon" href="icons/workspace48.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>素材工作台 - 设置</title>
+  <link rel="stylesheet" href="design_tokens.css">
+  <link rel="stylesheet" href="options.css">
+  <link rel="stylesheet" href="f88_kuaimaitong_editor.css">
+  <link rel="stylesheet" href="settings_refresh.css">
+  <link rel="stylesheet" href="ui_select.css">
+  <link rel="stylesheet" href="original_settings_theme.css">
+  <link rel="stylesheet" href="settings_layout_studio.css">
+  <!-- 账户卡片内的邮箱登录 / 注册表单：只复用主题变量，不引外部资源、不写内联脚本 -->
+  <style>
+    .soutui-auth{margin-top:16px;padding-top:14px;border-top:1px solid var(--line,#e3e7ed);display:grid;gap:10px}
+    .soutui-auth[hidden]{display:none}
+    .soutui-auth-tabs{display:flex;gap:6px}
+    .soutui-auth-tab{border:1px solid var(--line,#e3e7ed);background:transparent;color:var(--ink2,#667085);border-radius:999px;padding:3px 14px;font:inherit;font-size:12px;line-height:1.6;cursor:pointer}
+    .soutui-auth-tab:hover{color:var(--ink,#202a35);border-color:var(--ink3,#7b8491)}
+    .soutui-auth-tab[aria-selected="true"]{border-color:var(--blue,#168263);color:var(--blue,#168263);font-weight:600}
+    .soutui-auth-tab:focus-visible{outline:2px solid var(--blue,#168263);outline-offset:2px}
+    .soutui-auth-form{display:grid;gap:6px;margin:0}
+    .soutui-auth-form[hidden]{display:none}
+    .soutui-auth-form label{font-size:12px;color:var(--ink2,#667085)}
+    .soutui-auth-form input{margin-bottom:2px}
+    .soutui-auth-row{display:flex;gap:8px;align-items:center}
+    .soutui-auth-row input{flex:1 1 auto;min-width:0}
+    .soutui-auth-row button{flex:none;white-space:nowrap}
+    .soutui-auth-submit{justify-self:start;margin-top:4px}
+    .soutui-auth-status{margin:0;min-height:1.2em;font-size:12px;line-height:1.6;color:var(--ink2,#667085);overflow-wrap:anywhere}
+    .soutui-auth-status.is-error{color:var(--red,#c2410c)}
+    .soutui-auth-status.is-success{color:var(--green,#168263)}
+    .soutui-auth-hint{margin:0;min-height:1.2em;font-size:12px;line-height:1.6;color:var(--ink2,#667085);overflow-wrap:anywhere}
+    .soutui-auth-hint.is-error{color:var(--red,#c2410c)}
+  </style>
+</head>
+<body>
+
+  <!-- ===== 线性图标 sprite（替代 emoji，无外部依赖）===== -->
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM15 3v5h4M8 16l3-4 5 5M8 8h3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8v5H8zM8 16h8M8 18h5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM17 14v8M13 18h8"/></symbol>
+    <symbol id="i-lifebuoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M6.3 6.3l3.2 3.2M14.5 14.5l3.2 3.2M17.7 6.3l-3.2 3.2M9.5 14.5l-3.2 3.2"/></symbol>
+    <symbol id="i-list-check" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5l1.3 1.3L7.5 4.5"/><path d="M4 11.5l1.3 1.3L7.5 10.5"/><path d="M4 17.5l1.3 1.3L7.5 16.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 9A9 9 0 1 1 3 13"/><path d="M3 4.5V9h4.5"/><path d="M12 8v4.5l3 1.8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4L3 19.5h18L12 4z"/><path d="M12 10v4.5"/><path d="M12 17.5h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9.5" width="17" height="11" rx="1.5"/><path d="M3.5 13.5h17"/><path d="M12 9.5v11"/><path d="M12 9.5S10.5 4.5 8 5.5 8.5 9.5 12 9.5z"/><path d="M12 9.5s1.5-5 4-4-.5 4-4 4z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M6.5 7l1 12.5h9l1-12.5"/><path d="M9.5 7V4.5h5V7"/><path d="M10 10.5v6M14 10.5v6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11.5A8 8 0 0 0 6 7"/><path d="M4 5v3.5h3.5"/><path d="M4 12.5A8 8 0 0 0 18 17"/><path d="M20 19v-3.5h-3.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M5.5 15.5H5A1.5 1.5 0 0 1 3.5 14V5A1.5 1.5 0 0 1 5 3.5h9A1.5 1.5 0 0 1 15.5 5v.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11"/><path d="M7.5 10.5l4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 6.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3"/><path d="M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="15" height="16" rx="2"/><path d="M7 2h14v15M8 10l5 3-5 3z"/></symbol>
+    <symbol id="i-scene" viewBox="0 0 24 24"><path d="M3 6h18v15H3zM3 16l5-6 5 7 4-4 4 4M7 3h10"/><circle cx="16" cy="10" r="1"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v11l-8 4-8-4zM4 7l8 4 8-4M12 11v11M8 5l8 4"/></symbol>
+  </svg>
+
+  <!-- 仿 Chrome 设置——左侧分类导航 + 右侧内容面板（单页滚动，滚动联动高亮）-->
+  <div class="settings-shell">
+
+    <!-- 左侧分类导航 -->
+    <nav class="settings-nav" id="settingsNav">
+      <div class="settings-nav-title">设置</div>
+      <button class="nav-item" type="button" data-panel="panel-soutui-pic"><svg class="ico"><use href="#i-search"/></svg>搜推图文</button>
+      <button class="nav-item" type="button" data-panel="panel-soutui-video"><svg class="ico"><use href="#i-video"/></svg>搜推视频</button>
+      <button class="nav-item" type="button" data-panel="panel-guanghe"><svg class="ico"><use href="#i-leaf"/></svg>光合素材</button>
+      <button class="nav-item" type="button" data-panel="panel-material"><svg class="ico"><use href="#i-photo"/></svg>白底图</button>
+      <button class="nav-item" type="button" data-panel="panel-scene"><svg class="ico"><use href="#i-scene"/></svg>场景图</button>
+      <button class="nav-item" type="button" data-panel="panel-xinpin"><svg class="ico"><use href="#i-calendar"/></svg>新品孵化</button>
+      <button class="nav-item" type="button" data-panel="panel-taskmode"><svg class="ico"><use href="#i-list-check"/></svg>自动运行</button>
+      <button class="nav-item" type="button" data-panel="panel-archive"><svg class="ico"><use href="#i-download"/></svg>文件保存</button>
+      <button class="nav-item" type="button" data-panel="panel-mcp"><svg class="ico"><use href="#i-sliders"/></svg>MCP</button>
+      <button class="nav-item active" type="button" data-panel="panel-account"><svg class="ico"><use href="#i-user"/></svg>账户</button>
+      <button class="nav-item" type="button" data-panel="panel-logs"><svg class="ico"><use href="#i-history"/></svg>运行日志</button>
+    </nav>
+
+    <!-- 右侧内容 -->
+    <main class="settings-content">
+
+      <!-- 2026-12-07 老板：这条「更新后配置可能丢失」的提醒条不要了。
+           提示词留空就走后台默认（不高兴那套默认要求），要改自己到设置里填；
+           配置备份仍有「账户 → 配置备份」区块，不需要横幅拦着。 -->
+      <!-- ===== 账户（付费激活已移除） ===== -->
+      <section class="settings-panel active" id="panel-account">
+        <h1 class="panel-title">账户</h1>
+        <section class="card platform-account-card">
+          <div><h2 id="platformAccountName">正在读取账户</h2><p id="platformAccountStatus" class="hint" role="status" aria-live="polite"></p></div>
+          <div class="platform-account-balance"><span>可用积分</span><strong id="platformAccountBalance">—</strong></div>
+          <div class="platform-account-actions"><button type="button" id="platformAccountOpen">前往个人中心</button><button type="button" id="platformAccountRefresh">刷新</button><button type="button" id="platformAccountSignOut" class="secondary" hidden>退出登录</button></div>
+          <p id="platformAccountPrices" class="hint"></p>
+
+          <!-- ===== 插件内邮箱登录 / 验证码注册（仅在配置了账号服务源时展开） ===== -->
+          <section class="soutui-auth" id="soutuiAuthPanel" aria-label="邮箱登录或注册" hidden>
+            <div class="soutui-auth-tabs" role="tablist" aria-label="登录或注册">
+              <button type="button" class="soutui-auth-tab" role="tab" id="soutuiAuthTabLogin" aria-selected="true" aria-controls="soutuiAuthLoginForm">登录</button>
+              <button type="button" class="soutui-auth-tab" role="tab" id="soutuiAuthTabRegister" aria-selected="false" aria-controls="soutuiAuthRegisterForm">注册</button>
+            </div>
+            <form class="soutui-auth-form" id="soutuiAuthLoginForm" role="tabpanel" aria-labelledby="soutuiAuthTabLogin" novalidate>
+              <label for="soutuiLoginEmail">邮箱</label>
+              <input id="soutuiLoginEmail" name="email" type="email" autocomplete="username" maxlength="254" placeholder="you@example.com" required>
+              <label for="soutuiLoginPassword">密码</label>
+              <input id="soutuiLoginPassword" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+              <button type="submit" id="soutuiLoginSubmit" class="soutui-auth-submit">登录</button>
+            </form>
+            <form class="soutui-auth-form" id="soutuiAuthRegisterForm" role="tabpanel" aria-labelledby="soutuiAuthTabRegister" novalidate hidden>
+              <label for="soutuiRegisterEmail">邮箱</label>
+              <input id="soutuiRegisterEmail" name="email" type="email" autocomplete="username" maxlength="254" placeholder="QQ号@qq.com" required>
+              <p id="soutuiRegisterEmailHint" class="soutui-auth-hint" role="status" aria-live="polite"></p>
+              <label for="soutuiRegisterCode">邮箱验证码</label>
+              <div class="soutui-auth-row">
+                <input id="soutuiRegisterCode" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6 位数字" required>
+                <button type="button" id="soutuiRegisterSendCode" class="secondary">发送验证码</button>
+              </div>
+              <label for="soutuiRegisterPassword">密码（至少 8 位）</label>
+              <input id="soutuiRegisterPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="256" required>
+              <button type="submit" id="soutuiRegisterSubmit" class="soutui-auth-submit">注册并登录</button>
+            </form>
+            <p id="soutuiAuthStatus" class="soutui-auth-status" role="status" aria-live="polite"></p>
+          </section>
+        </section>
+        <section class="card" id="settingsBackupCard">
+          <h2>配置备份</h2>
+          <p class="hint" style="margin:0 0 10px;">导出/导入的是<strong>全部设置</strong>：共同提示词与 9 条独立要求、搜推图文/视频、光合、坑位、挂机等（不含登录与运行日志）。不是只备份关键词。更新或换电脑前先导出；需要时再导入覆盖。</p>
+          <div class="platform-account-actions" style="justify-content:flex-start;gap:10px;flex-wrap:wrap;">
+            <button type="button" id="settingsBackupExport" class="secondary">导出全部配置</button>
+            <button type="button" id="settingsBackupImport" class="secondary">导入全部配置</button>
+            <input type="file" id="settingsBackupFile" accept="application/json,.json" hidden>
+            <span id="settingsBackupStatus" class="hint" role="status"></span>
+          </div>
+        </section>
+      </section>
+
+      <section class="settings-panel" id="panel-mcp">
+        <h1 class="panel-title">MCP</h1>
+        <section class="card" id="mcpBridgeCard">
+          <h2>Agent MCP 本地连接</h2>
+          <p class="hint">一键生成连接密钥并复制 AI 客户端配置。当前仅支持查询任务状态，不会自动启动或发布。</p>
+          <label for="mcpServerPath">MCP 服务文件的绝对路径</label>
+          <input id="mcpServerPath" type="text" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin:8px 0" placeholder="例如 E:\插件目录\mcp\server.js">
+          <p class="hint">请填写本机 mcp 文件夹中 server.js 的完整路径；移动插件后需要更新。</p>
+          <label for="mcpBridgeToken">连接密钥（至少 32 个字符）</label>
+          <input id="mcpBridgeToken" type="password" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin:8px 0" placeholder="点击下方按钮生成安全密钥">
+          <label><input id="mcpBridgeEnabled" type="checkbox"> 启用本机 MCP 连接</label>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="mcpBridgeGenerate" class="secondary">生成密钥</button><button type="button" id="mcpBridgeSave" class="secondary">保存连接</button><button type="button" id="mcpBridgeCopy" class="primary">一键复制 MCP 配置</button></div>
+          <p id="mcpBridgeStatus" role="status" class="hint"></p>
+          <p class="hint">复制的配置包含连接密钥，仅粘贴到可信 AI 客户端的 MCP 配置中，请勿公开分享。首次使用需安装 Node.js；查询可能等待约 30 秒。</p>
+        </section>
+      </section>
+
+      <!-- ===== 搜推图文（2026-07-20 从「搜推素材」拆出，与搜推视频各自独立面板）===== -->
+      <section class="settings-panel" id="panel-soutui-pic">
+        <h1 class="panel-title">搜推图文</h1>
+
+        <!-- 图片生成（2026-09-16 老板拍板重排：AI 主力顶格默认展开；商品主图/原图收进折叠；
+             主图加工档下线；不建文件夹固定开、选项下线；每框一个场景 + F88 收进「高级」；新增复刻模式卡片） -->
+        <section id="cardSoutuiSource" class="settings-workflow" data-premium="true"><section class="card settings-flow-card settings-source-card"><h2>用什么图</h2><div id="soutuiOtherSources" class="settings-source-choices">
+
+            <div class="opt">
+              <!-- v4.0.93: 香蕉 AI 生图成为默认图源（从没保存过设置的用户；老存档以存档为准） -->
+              <input type="radio" name="soutuiSource" value="ai" id="m-src-ai" checked="">
+              <div class="opt-body">
+                <label class="opt-main" for="m-src-ai"><b>AI 生图</b> </label>
+                <div class="opt-sub settings-source-legacy-note">每次生成 9 张图片。</div>
+              </div>
+            </div>
+
+          <div class="field">
+            <div class="opt">
+              <input type="radio" name="soutuiSource" value="main" id="m-src-main">
+              <div class="opt-body">
+                <label class="opt-main" for="m-src-main"><b>商品主图</b> <span style="color:var(--green); font-weight:600;">（使用已有主图）</span></label>
+                <div class="opt-sub settings-source-legacy-note">使用前 5 张主图并放大，不生成新图。</div>
+              </div>
+            </div>
+
+          </div>
+          <div class="field">
+            <div class="opt">
+              <input type="radio" name="soutuiSource" value="grab" id="m-src-grab">
+              <div class="opt-body">
+                <label class="opt-main" for="m-src-grab"><b>图片空间已有图</b> <span style="color:var(--green); font-weight:600;">（免费）</span></label>
+                <div class="opt-sub settings-source-legacy-note">从图片空间查找该商品的已有图片，优先选 3:4 图片发布，每套 3～5 张；不足 3 张时跳过。可能包含详情图，不扣生图点数。保存后对新任务生效，已开始的任务按原设置继续；复刻任务使用其单独的生图设置。</div>
+              </div>
+            </div>
+          </div>
+          </div><p id="soutuiSourceDescription" class="settings-source-description" aria-live="polite"></p><div id="mainImgSub" class="opt-sub-indent settings-source-options" style="display:none;">
+              <div class="opt opt-sub-indent">
+                <input type="checkbox" id="soutuiOnlySquare">
+                <div class="opt-body">
+                  <label class="opt-main" for="soutuiOnlySquare"><b>只使用方形主图</b>（1:1 方图，不使用 3:4 竖图）</label>
+                  <div class="opt-sub">仅用方图；不足 3 张则跳过。</div>
+                </div>
+              </div>
+            </div></section><div id="aiSub" class="opt-sub-indent ai-sub"><section class="card settings-flow-card "><h2>怎么生成</h2><div class="ai-group">
+                <label class="group-title" for="soutuiImageRatio"><b>出图比例</b></label>
+                <select id="soutuiImageRatio">
+                  <option value="3:4">3:4 竖图</option>
+                  <option value="1:1">1:1 方图</option>
+                </select>
+              </div><div class="ai-group">
+                  <div class="group-title">选择用于生成的商品图 </div>
+                  <div class="opt-sub" data-settings-help="可多选；不可用时使用主图 1。" data-help-only="true">可多选；不可用时使用主图 1。</div>
+                  <div class="chip-row" style="margin-top:8px;">
+                    <label style="display:flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" name="soutuiRefImgSlot" value="1" checked="">主图 1</label>
+                    <label style="display:flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" name="soutuiRefImgSlot" value="2">主图 2</label>
+                    <label style="display:flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" name="soutuiRefImgSlot" value="3">主图 3</label>
+                    <label style="display:flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" name="soutuiRefImgSlot" value="4">主图 4</label>
+                    <label style="display:flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" name="soutuiRefImgSlot" value="5">主图 5</label>
+                    <label style="display:flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" name="soutuiRefImgSlot" value="white">白底图</label>
+                  </div>
+              </div><div class="ai-group" id="soutuiCustomPromptBlock">
+ <label class="group-title" for="soutuiCustomPrompt"><b>共同提示词</b> <span class="muted">选填</span></label>
+ <div class="opt-sub">每张图都会使用这段要求，填写后替代后台共同提示词；留空沿用后台。网页搜推未填要求时也使用这里的设置，仅用于普通搜推图文。改完请点「保存设置」；换机或更新前可到「账户 → 配置备份」导出。</div>
+ <textarea id="soutuiCustomPrompt" maxlength="200" placeholder="选填，最多200字；留空使用后台默认要求。" style="width:100%;box-sizing:border-box;min-height:110px;resize:vertical;padding:8px;"></textarea>
+
+<details open="" id="soutuiImagePromptDetails" style="margin-top:12px;">
+ <summary style="cursor:pointer;font-weight:600;">每张图片的要求 · 9 张</summary>
+ <div class="opt-sub" style="margin:8px 0;">每张图使用「共同提示词 + 对应图片要求」。填写后替代后台该张要求，留空沿用后台；每栏最多 500 字。保存后对新任务生效。</div>
+ <div class="opt-sub" style="margin-bottom:10px;">建议首图完整展示商品与真实场景，后续图片分别设置角度、构图和细节。保留商品特征，不虚构参数或功效。</div>
+<label for="soutuiImagePrompt1" style="display:block;font-weight:600;margin-top:10px;">第 1 张</label>
+<textarea id="soutuiImagePrompt1" maxlength="500" placeholder="留空使用后台第1张要求" style="width:100%;box-sizing:border-box;min-height:80px;resize:vertical;padding:8px;"></textarea>
+<label for="soutuiImagePrompt2" style="display:block;font-weight:600;margin-top:10px;">第 2 张</label>
+<textarea id="soutuiImagePrompt2" maxlength="500" placeholder="留空使用后台第2张要求" style="width:100%;box-sizing:border-box;min-height:80px;resize:vertical;padding:8px;"></textarea>
+<label for="soutuiImagePrompt3" style="display:block;font-weight:600;margin-top:10px;">第 3 张</label>
+<textarea id="soutuiImagePrompt3" maxlength="500" placeholder="留空使用后台第3张要求" style="width:100%;box-sizing:border-box;min-height:80px;resize:vertical;padding:8px;"></textarea>
+<label for="soutuiImagePrompt4" style="display:block;font-weight:600;margin-top:10px;">第 4 张</label>
+<textarea id="soutuiImagePrompt4" maxlength="500" placeholder="留空使用后台第4张要求" style="width:100%;box-sizing:border-box;min-height:80px;resize:vertical;padding:8px;"></textarea>
+<label for="soutuiImagePrompt5" style="display:block;font-weight:600;margin-top:10px;">第 5 张</label>
+<textarea id="soutuiImagePrompt5" maxlength="500" placeholder="留空使用后台第5张要求" style="width:100%;box-sizing:border-box;min-height:80px;resize:vertical;padding:8px;"></textarea>
+<label for="soutuiImagePrompt6" style="display:block;font-weight:600;margin-top:10px;">第 6 张</label>
+<textarea id="soutuiImagePrompt6" maxlength="500" placeholder="留空使用后台第6张要求" style="width:100%;box-sizing:border-box;min-height:80px;resize:vertical;padding:8px;"></textarea>
+<label for="soutuiImagePrompt7" style="display:block;font-weight:600;margin-top:10px;">第 7 张</label>
+<textarea id="soutuiImagePrompt7" maxlength="500" placeholder="留空使用后台第7张要求" style="width:100%;box-sizing:border-box;min-height:80px;resize:vertical;padding:8px;"></textarea>
+<label for="soutuiImagePrompt8" style="display:block;font-weight:600;margin-top:10px;">第 8 张</label>
+<textarea id="soutuiImagePrompt8" maxlength="500" placeholder="留空使用后台第8张要求" style="width:100%;box-sizing:border-box;min-height:80px;resize:vertical;padding:8px;"></textarea>
+<label for="soutuiImagePrompt9" style="display:block;font-weight:600;margin-top:10px;">第 9 张</label>
+<textarea id="soutuiImagePrompt9" maxlength="500" placeholder="留空使用后台第9张要求" style="width:100%;box-sizing:border-box;min-height:80px;resize:vertical;padding:8px;"></textarea>
+</details>
+</div><div class="ai-group">
+                  <label class="group-title" style="cursor:pointer;">
+                    <input type="checkbox" id="soutuiUseReference"><b>参考图与专用文字要求</b> <span class="muted">选填</span>
+                  </label>
+                  <div class="opt-sub" data-settings-help="参考图用于背景和光线，最多 9 张，逐批轮换；文字要求仅用于下方全托管商品模式。" data-help-only="true">参考背景和光线；文字要求仅用于全托管模式。</div>
+                  <div id="soutuiRefBlock" style="display:none; margin-top:8px;">
+                    <!-- 二选一（2026-08-24 老板拍板）：此前两者并排摆着可以同时填，而参考图模式下
+                         提示词里「IMAGE 2 = 背景和光线的唯一来源」会和顾客写的场景抢同一件事。
+                         改成明确二选一 + 只显示选中那一栏（不是置灰——留着能填会让人以为两个都生效）。 -->
+                    <div class="opt-sub" style="margin-bottom:8px;">
+                      <label style="margin-right:16px;"><input type="radio" name="soutuiRefMode" value="ref" id="soutuiRefMode-ref" checked=""> 用<b>参考图</b></label>
+                      <label><input type="radio" name="soutuiRefMode" value="prompt" id="soutuiRefMode-prompt"> 用<b>全托管文字要求</b></label>
+
+                    </div>
+                    <!-- 默认提示词中文对照已隐藏（2026-08-05 老板拍板：内部措辞不给顾客看；原块 git 可捞） -->
+                    <div style="display:flex; gap:12px; align-items:stretch;">
+                      <!-- 左：参考图上传（+ 图标 drop-zone，照网页那个框）；点框选图，缩略图铺满，右上角 × 移除 -->
+                      <input type="file" id="soutuiRefImageFile" accept="image/*" multiple="" style="display:none;">
+                      <!-- 参考图最多 9 张，出图时逐组轮着用。框由 renderSoutuiRefImages 动态渲染：
+                           框数 = 已传张数 + 1，绝不预先摆 9 个空框（只传 1 张时就 2 个框，跟以前观感一样）。
+                           列宽自适应内容、186px 封顶（每行最多 3 个：58×3 + 6×2）。别写死 186——
+                           空态只有一个 58px 框，写死会凭空空出 128px（08-15 老板点名的大空档）。 -->
+                      <div id="soutuiRefImageList" style="flex:0 0 auto; max-width:186px; display:flex; flex-wrap:wrap; gap:6px; align-content:flex-start;"></div>
+                      <!-- 右：自定义提示词（参考文案）+ AI 润色钮（竖列：钮贴框正下方，与框左缘对齐，
+                           别挂到整行最左下——那样跟左边参考图列对齐、视觉归属断掉，08-15 老板点名丑） -->
+                      <div id="soutuiRefColRight" style="flex:1; min-width:0; display:flex; flex-direction:column;">
+                        <textarea id="soutuiExtraPrompt" maxlength="200" placeholder="仅用于全托管商品模式，最多 200 字。普通搜推图文请填写上方共同提示词。" style="width:100%; box-sizing:border-box; resize:vertical; min-height:92px; padding:8px;"></textarea>
+                        <!-- AI 润色（2026-08-15）：网页版同款、免费不扣点；这句词整批共用 → 后端走无图整批语境润色 -->
+                        <div class="polish-row">
+                          <button type="button" id="soutuiExtraPromptPolish" class="btn-polish">润色提示词</button>
+                          <span id="soutuiExtraPromptPolishStatus" class="polish-status"></span>
+                          <!-- AI 拆场景（2026-08-24）：把顾客写的场景清单从「补充要求位」择出来，
+                               按套分配，一组图只用一个场景。拆完顾客能看见能改 —— 这正是它比
+                               「后台自动切」强的地方：切错了当场能改，不会静默切错。 -->
+                          <button type="button" id="soutuiSplitScenes" class="btn-polish">拆分场景</button>
+                          <span id="soutuiSplitScenesStatus" class="polish-status"></span>
+                        </div>
+                        <div id="soutuiScenesResult" style="display:none; margin-top:10px;">
+                          <div class="opt-sub" id="soutuiScenesHint"></div>
+                          <div id="soutuiScenesList" style="display:flex; flex-direction:column; gap:4px; margin-top:6px;"></div>
+                          <button type="button" id="soutuiScenesAdd" class="btn-polish" style="margin-top:6px;">+ 加一个场景</button>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- 「每个框一个场景」与「用参考图」互斥（2026-11-13：由警告升级为自动互斥）。
+                         根因仍是 2026-08-12：三排三场景下参考图会让引擎照着参考图画产品。
+                         ⚠ 默认 display:none，仅旧存档冲突时由 syncRowScenesUI 兜底显示。 -->
+                    <div id="soutuiRefRowScenesWarn" style="display:none; margin-top:8px; padding:9px 11px; background:rgba(226,110,110,.10);
+                                border:1px solid rgba(226,110,110,.35); border-radius:8px; font-size:12px;
+                                color:var(--red); line-height:1.8;"></div>
+                    <!-- 参考图使用提示（2026-08-02 改写）：原文是「串衣服」修好之前写的警告
+                         （别有人最保险 / 别写复刻模特）。后端 08-02 上线三招版提示词后，真图实测
+                         149 次 0 串，样本含最恶劣组合（参考图=穿灰猫T的模特 + 客户写「复刻模特和背景」），
+                         带模特的参考图已经安全 —— 再挂着旧警告只会白白限制顾客不敢传。
+                         ⚠ 但没反向夸大成「随便传都行」：商品特征拿不到时会退化（实测 5 次串 1），
+                         所以最后一条「扫一眼第一张图」保留，兜这点残余风险。 -->
+                    <!-- ⚠ id 是 2026-08-12 加的：参考图不生效时这框必须一起收起来 ——
+                         否则红色警告说「参考图不生效」、它紧接着说「AI 只从参考图借背景和光线」，
+                         两个框当面打架，顾客只会更懵（真机截图当场看出来的）。 -->
+                    <div id="soutuiRefTipsBox" class="reference-help">
+                      <details class="quiet-help"><summary>参考图说明</summary>
+                        <p class="hint">参考背景和光线，商品款式以商品图为准。文字要求请切换输入方式，发布前检查首图。</p>
+                      </details>
+                    </div>
+                  </div>
+              </div><div class="ai-group">
+              <!-- 每个框一个场景（三排三场景·2026-08-12 老板定稿文案，一字不改） -->
+              <div class="opt" id="rowScenesRow">
+                <input type="checkbox" id="soutuiRowScenes">
+                <div class="opt-body">
+                  <label class="opt-main" for="soutuiRowScenes"><b>不同坑位使用不同场景</b></label>
+                  <div class="opt-sub">同批素材使用不同背景，不额外扣点。<div id="rowScenesHint" style="margin-top:2px;"></div></div>
+                </div>
+              </div>
+                </div></section><section class="card settings-flow-card "><h2>填几个坑位</h2><div class="ai-group">
+                <div class="group-title" hidden="">坑位设置 <span class="settings-inline-help" tabindex="0" role="note" aria-label="坑位设置说明">?<span class="settings-inline-tooltip">AI 每次生成 9 张图片，再按所选数量分配到坑位。只填空坑位，已有素材不替换。</span></span></div>
+                <div class="ai-grid">
+                  <div class="ai-cell">
+                    <div class="ai-label" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">每个坑位放几张图
+                      <details class="settings-rule-help" id="soutuiAllocationHelp">
+                        <summary aria-label="图片分配与费用说明" style="width:auto;padding:0 8px;min-height:24px;border-radius:6px;">?</summary>
+                        <div class="settings-rule-popover"><ul class="hint-list">
+                          <li>1 个坑位就是 1 套图文素材。这里选每坑放几张图；下方选择每个商品怎么补。</li>
+                          <li>「再补最多 N 个空坑」：已有的不计入，最多新增 N 坑。「补到总共 N 个坑」：已有的计入，达到 N 坑就跳过。例如已有 1 坑、数量选 3，前者最多再补 3 坑，后者只补 2 坑。</li>
+                          <li>「智能分配」：每批最多填 3 坑，每坑至少 3 张，尽量用完该批实际上传成功的图片。9 张填 3 坑为 3＋3＋3，填 2 坑为 5＋4，填 1 坑为 9 张；只有 8 张或 7 张时，最多填 2 坑，分别为 4＋4、4＋3。</li>
+                          <li>「固定 3 张」：每坑严格放 3 张，每批最多填 3 坑。9 张填 2 坑只用 3＋3，余 3 张保留；只有 8 张时填 3＋3，余 2 张保留。余图留在图片空间，不会自动与下一批混合凑数。</li>
+                          <li>「9 张」：每批只填 1 坑，使用该批实际上传成功的图片。正常为 9 张；只上传成功 7 张时就放 7 张，不要求凑满 9 张。</li>
+                          <li>每批少于 3 张上传成功时，该批不用于 AI 图文发布，按上传失败处理；已经发生的生图费用不会因未发布而自动免除。</li>
+                          <li>费用区别：本次要填 3 坑、每批均成功上传 9 张时，智能分配和固定 3 张需要 1 批，「9 张」需要 3 批。同一模型和配置下，生图批次越多，费用越高；具体点数以提交时报价为准。剩 1～2 个计划空坑也会生成整批，不因少用图片而减价。</li>
+                          <li>图片不足时，当前批先填能填的坑。自动扫描后续若再次收集到未达到本次目标的商品，可能重新生成整批补剩余坑位，产生新的生图费用；自定义 ID 模式不保证回扫。不会为了把已发布的某坑补满 9 张而替换该坑素材。</li>
+                          <li>以上选项调整图片分配和所需生图批次，不修改已填写的提示词。「不同坑位使用不同场景」仅在固定 3 张档生效，智能分配和 9 张档不启用该设置。只填空坑，已有素材不替换。</li>
+                        </ul></div>
+                      </details>
+                    </div>
+                    <div class="seg">
+                      <label for="m-spg-auto"><input type="radio" name="soutuiSlotsPerGroup" value="auto" id="m-spg-auto" checked>智能分配</label>
+                      <label for="m-spg-3"><input type="radio" name="soutuiSlotsPerGroup" value="3" id="m-spg-3">固定 3 张</label>
+                      <label for="m-spg-1"><input type="radio" name="soutuiSlotsPerGroup" value="1" id="m-spg-1">9 张</label>
+                    </div>
+                    <div class="opt-sub">这三档选择后自动保存，对新任务生效。</div>
+
+                  </div>
+                  <div class="ai-cell">
+                    <div class="ai-label">每个商品怎么补</div>
+                    <div class="soutui-fill-choices">
+                      <div class="soutui-fill-choice">
+                        <label for="m-sfm-extra"><input type="radio" name="soutuiFillMode" value="extra" id="m-sfm-extra">再补最多</label>
+                        <select id="soutuiImageGroupMax" name="soutuiImageGroupMax" aria-label="每个商品最多新增的空坑数">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9" selected>9</option>
+                        </select>
+                        <span>个空坑</span>
+                      </div>
+                      <div class="soutui-fill-choice">
+                        <label for="m-sfm-upto"><input type="radio" name="soutuiFillMode" value="upto" id="m-sfm-upto" checked>补到总共</label>
+                        <select id="soutuiImageGroupTotal" name="soutuiImageGroupMax" aria-label="每个商品的目标总坑位数" disabled>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9" selected>9</option>
+                        </select>
+                        <span>个坑（含已有）</span>
+                      </div>
+                    </div>
+                    <div class="opt-sub">只填空坑，已有素材不替换；空坑或图片不足时可能少填。</div>
+                  </div>
+                </div>
+              </div></section><section class="card settings-flow-card "><h2>怎么发布</h2><div class="ai-group">
+                <div class="group-title" hidden="">生成后如何发布</div>
+                <div class="ai-grid">
+                  <div class="opt">
+                    <input type="checkbox" id="soutuiAiFallbackGrab">
+                    <div class="opt-body">
+                      <label class="opt-main" for="soutuiAiFallbackGrab"><b>生成失败时，用商品已有图片发布</b> </label>
+                      <div class="opt-sub">失败时用已有图片发布，可能包含详情图，不扣生图点数；关闭则跳过。</div>
+                    </div>
+                  </div>
+                  <div class="opt">
+                    <input type="checkbox" id="soutuiGenOnly">
+                    <div class="opt-body">
+                      <label class="opt-main" for="soutuiGenOnly"><b>只存图片空间，不发布</b> </label>
+                      <div class="opt-sub">仅存图片空间，不发布。生图照常扣点，失败跳过。</div>
+                    </div>
+                  </div>
+                </div>
+              </div></section></div><section class="card settings-flow-card "><h2>处理哪些商品</h2><div class="ai-group pick-block">
+            <div class="group-title" hidden="">商品处理顺序</div>
+            <div class="opt">
+              <input type="checkbox" id="soutuiPicFromTag" checked="">
+              <div class="opt-body">
+                <label class="opt-main" for="soutuiPicFromTag"><b>先处理推荐商品</b> </label>
+                <div class="opt-sub">优先处理推荐商品，再补齐全店。</div>
+              </div>
+            </div>
+            <div class="opt sort-row">
+              <div class="opt-body">
+                <div class="row-line"><b>全店商品排序</b>
+                  <!-- option 由 options.js 按 SoutuiAiUtil.SOUTUI_SORT_OPTIONS 渲染，这里不许手写：档位文案要和淘宝下拉逐字一致 -->
+                  <select id="recommendSortBy"></select>
+                </div>
+
+                <div class="opt opt-sub-indent" id="soutuiSortAllPhasesRow" style="margin-top:8px;">
+                  <input type="checkbox" id="soutuiSortAllPhases">
+                  <div class="opt-body">
+                    <label class="opt-main" for="soutuiSortAllPhases"><b>推荐商品也按此排序</b> </label>
+                    <div class="opt-sub">同时应用于推荐商品；关闭则保留推荐顺序。</div>
+                  </div>
+                </div>
+                <p class="hint" id="soutuiSortAllPhasesOffHint" style="margin-top:6px; display:none;">仅在优先处理推荐标签时生效。</p>
+              </div>
+            </div>
+          </div></section><section class="card settings-flow-card settings-dedicated-card" hidden><h2>专用模式</h2><details id="f88Group" class="adv">
+                <summary>全托管商品与快麦通 <span class="settings-feature-tag">专用设置</span></summary>
+                <p class="hint" data-settings-help="F88 是插件内部对全托管商品模式的称呼。使用全托管商品管理或快麦通时再配置；普通搜推图文无需开启。">仅用于全托管商品或快麦通，普通搜推无需开启。</p>
+                <div class="f88-master">
+                  <div class="opt">
+                    <input type="checkbox" id="soutuiF88Mode">
+                    <div class="opt-body">
+                      <label class="opt-main" for="soutuiF88Mode"><b>启用全托管商品模式</b></label>
+                      <div class="opt-sub">使用全托管商品管理页中的平台商品 ID 抓图。保存后生效；关闭不会清除配置。</div>
+                    </div>
+                  </div>
+                </div>
+                <fieldset id="f88DependentSettings" disabled="">
+                  <div class="opt-sub">买家秀和搜推素材使用<b>平台商品 ID</b>，从全托管页按色号抓原图；在面板选择要处理的板块。</div>
+                <!-- 视觉分组重构（2026-08-27）：原先三组档位全部硬写 margin-left:54px，挤成一条
+                     平铺列表分不出组；「买家秀 · 出图模式」标题还曾经错位在自己管的三档下面。
+                     现拆成三个 .f88-group（买家秀 / 搜推素材 / 自动同步），标题一律在组【上面】，
+                     组间靠 .f88-group 的 margin-top 拉开成块、组内交给 .opt 自带的 10px 间距收紧——
+                     「成块」靠留白，不画线。纯视觉重排，id/name/value 一个没动。 -->
+                <div class="f88-group">
+                  <div class="group-title">买家秀 · 出图模式</div>
+                  <div class="opt opt-sub-indent">
+                    <input type="checkbox" name="soutuiF88ImageStyle" value="model" id="f88-style-model" checked="">
+                    <div class="opt-body">
+                      <label class="opt-main" for="f88-style-model"><b>模特图</b></label>
+                    </div>
+                  </div>
+                  <div class="opt opt-sub-indent">
+                    <input type="checkbox" name="soutuiF88ImageStyle" value="product" id="f88-style-product">
+                    <div class="opt-body">
+                      <label class="opt-main" for="f88-style-product"><b>产品图</b>（居家实拍风格，仅展示产品）</label>
+                    </div>
+                  </div>
+                  <div class="opt opt-sub-indent">
+                    <input type="checkbox" name="soutuiF88ImageStyle" value="buyer_model" id="f88-style-buyer-model">
+                    <div class="opt-body">
+                      <label class="opt-main" for="f88-style-buyer-model"><b>素人图</b>（真人穿着，日常实拍风格）</label>
+                    </div>
+                  </div>
+                  <div class="opt-sub">多选时轮换风格；买家秀已设置风格计划的商品优先按计划生成。</div>
+                  <!-- 缺省套数（2026-08-27 老板拍板搬进设置页；2026-09-01 拍板接进全自动扫全店+点数预估）：
+                       全自动线口径=弹层手填 > 这个设置 > 老规则，多色款=设置数、单色款封顶 3 套。
+                       ⚠ 出厂值 5 = 买家秀原来写死的数，不许改（正是「没动设置=老规则零回归」的锚点）。 -->
+                  <div class="opt opt-sub-indent">
+                    <input type="number" id="soutuiF88SuiteCount" min="1" max="9" step="1" value="5" style="width:56px;">
+                    <div class="opt-body">
+                      <label class="opt-main" for="soutuiF88SuiteCount"><b>每个商品生成几套买家秀</b></label>
+                      <div class="opt-sub">单色最多 3 套；自定义任务可单独调整。</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- 搜推素材出图档 + 同步开关（2026-08-26 建组；2026-08-27 拆成两个 .f88-group）：
+                     跟买家秀三档分开存——种草内容不出静物，没有 product 档（净化闸
+                     F88SeedingUtil.normSeedingStyleSelection 白名单钉死，见 f88_seeding_util.js）。
+                     ⚠ id="soutuiF88SeedingMode" 这个外层容器不能删——options_f88_seeding.test.js 钉了
+                     它的存在，且要求搜推素材档、同步开关两组的 checkbox 都落在它里面，所以让它继续
+                     包住下面这两个 .f88-group（搜推素材 / 自动同步），只是内部从平铺改成两块。 -->
+                <div id="soutuiF88SeedingMode">
+                  <div class="f88-group">
+                    <div class="group-title">搜推素材 · 出图模式</div>
+                    <div class="opt opt-sub-indent">
+                      <input type="checkbox" name="soutuiF88SeedingImageStyle" value="model" id="f88-seed-style-model" checked="">
+                      <div class="opt-body">
+                        <label class="opt-main" for="f88-seed-style-model"><b>模特图</b></label>
+                      </div>
+                    </div>
+                    <div class="opt opt-sub-indent">
+                      <input type="checkbox" name="soutuiF88SeedingImageStyle" value="buyer_model" id="f88-seed-style-buyer-model">
+                      <div class="opt-body">
+                        <label class="opt-main" for="f88-seed-style-buyer-model"><b>素人图</b>（真人穿着，日常实拍风格）</label>
+                      </div>
+                    </div>
+                    <div class="opt-sub">仅支持人物展示。</div>
+                    <!-- 缺省套数（2026-08-27 老板拍板：出厂 3 套）：一套 = 一条种草素材 = 9 张图 = 8 点。
+                         ⚠ 它同时管三处：✎自定义弹层的初值、扫全店那条、以及点数预估——三处一个口径。 -->
+                    <div class="opt opt-sub-indent">
+                      <input type="number" id="soutuiF88SeedingSuiteCount" min="1" max="9" step="1" value="3" style="width:56px;">
+                      <div class="opt-body">
+                        <label class="opt-main" for="soutuiF88SeedingSuiteCount"><b>每个商品生成几条种草素材</b></label>
+                        <div class="opt-sub">每条 9 张图；指定商品时可单独调整数量。</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="f88-group">
+                    <div class="group-title">自动同步</div>
+                    <div class="opt opt-sub-indent">
+                      <input type="checkbox" id="soutuiF88SyncToSeeding" checked="">
+                      <div class="opt-body">
+                        <label class="opt-main" for="soutuiF88SyncToSeeding"><b>买家秀生成后，同步发布搜推素材</b>（纯产品图需单独开启同步；直接提交到平台，无法撤销）</label>
+                      </div>
+                    </div>
+                    <!-- 产品图套也同步（2026-09-01 老板拍板做成可选）：出厂不勾＝老口径「种草不出静物」零回归。 -->
+                    <div class="opt opt-sub-indent">
+                      <input type="checkbox" id="soutuiF88SyncProductSuites">
+                      <div class="opt-body">
+                        <label class="opt-main" for="soutuiF88SyncProductSuites"><b>纯产品图也同步发布</b></label>
+                        <div class="opt-sub">开启后，纯产品图也会发布为种草素材；未开启时只填入买家秀实穿。同步会直接提交到平台，无法撤销。</div>
+                      </div>
+                    </div>
+                    <!-- 不可撤销警告单独拉出来用 .dg-note 高亮一行（2026-08-27）：原来只在上面 label
+                         的括号小字里，容易被忽略；label 里原文保留不动（options_f88_seeding.test.js
+                         钉死这段必须跟主文案同一个 <label>），这里是额外加的强调，不是唯一出处。 -->
+                    <div class="dg-note">
+                      <svg class="ico ico-sm"><use href="#i-alert"></use></svg>
+                      纯产品图是否同步，由上方开关控制 · 直接提交到平台 · 不可撤销
+                    </div>
+                  </div>
+                </div>
+              <div class="f88-group" id="f88KuaimaitongSettings">
+                <div class="group-title">快麦通裂变链接</div>
+                <p class="opt-sub">可配置 1～5 套，每套选择文字要求或参考图复刻。每套生成 5 张图，并保存方图和竖图，创建一个商品副本并铺货到一家淘宝店铺。参考模特可不选，首图将使用商品原图；后 4 张只能选择一种变化方式。</p>
+                <label for="f88KmtPrompt0">第一套</label>
+                <textarea id="f88KmtPrompt0" maxlength="2000" rows="4" placeholder="填写首张图片的风格、人物、背景或光线要求"></textarea>
+                <label for="f88KmtPrompt1">第二套</label>
+                <textarea id="f88KmtPrompt1" maxlength="2000" rows="4" placeholder="填写首张图片的风格、人物、背景或光线要求"></textarea>
+                <label for="f88KmtPrompt2">第三套</label>
+                <textarea id="f88KmtPrompt2" maxlength="2000" rows="4" placeholder="填写首张图片的风格、人物、背景或光线要求"></textarea>
+                <label for="f88KmtPrompt3">第四套</label>
+                <textarea id="f88KmtPrompt3" maxlength="2000" rows="4" placeholder="填写首张图片的风格、人物、背景或光线要求"></textarea>
+                <label for="f88KmtPrompt4">第五套</label>
+                <textarea id="f88KmtPrompt4" maxlength="2000" rows="4" placeholder="填写首张图片的风格、人物、背景或光线要求"></textarea>
+              </div>
+                </fieldset>
+              </details></section></section>
+
+        <!-- 复刻模式（2026-09-16）：功能本体在面板「✎自定义 → 复刻」里；这里只说明 + 管理已存复刻图。
+             服务器没给这个店开复刻（GET_BALANCE.soutuiExtReplica 不为 true）时整卡不显示，与面板按钮一致。 -->
+        <section class="card" data-premium="true" id="cardSoutuiReplica" style="display:none;">
+          <h2>参考图复刻 <details class="settings-rule-help"><summary aria-label="复刻规则说明">?</summary><div class="settings-rule-popover"><ul class="hint-list">
+            <li>每张参考图分别生成一套图片；生成张数由下方选择。每个商品最多生成与参考图数量相同的套数，只填空坑位。<span id="soutuiReplicaPrice" hidden></span></li>
+            <li>复刻模式下，普通搜推的「坑位设置」「参考图与专用文字要求」不生效。「选择用于生成的商品图」照常生效，生成多套图片时依次使用所选商品图，商品颜色以所选图为准。</li>
+            <li>参考图会自动保存，下次打开可继续使用，也可在此查看或清空。</li>
+          </ul></div></details></h2>
+          <p class="hint" data-settings-help="选择「搜推图文 → 指定商品」上传参考图，每张参考图生成一组商品图。">在「搜推图文 → 指定商品」上传参考图后使用。</p>
+
+          <div class="group-title">每张参考图生成几张图</div>
+          <div class="polish-row">
+            <!-- 选项文字里的点数是静态兜底（按基础价 4）；options.js 拿到服务器下发的
+                 基础价后会整体重写成「N 张 · X 点」——服务器改价不用发版。 -->
+            <select name="soutuiReplicaImagesPerGroup" aria-label="每张参考图生成几张图">
+              <option value="4">4 张</option>
+              <option value="5">5 张</option>
+              <option value="6">6 张</option>
+              <option value="7">7 张</option>
+              <option value="8">8 张</option>
+              <option value="9">9 张</option>
+            </select>
+
+          </div>
+          <div class="group-title">参考图使用顺序 <span class="settings-inline-help" tabindex="0" role="note" aria-label="参考图顺序说明">?<span class="settings-inline-tooltip">从第一张开始：每个商品都从参考图 1 开始。连续轮换：下一个商品接着使用，同一商品内不重复。随机：每个商品独立随机抽图。每轮任务重新起算，保存后下次任务生效。</span></span></div>
+          <div class="polish-row">
+            <select name="soutuiReplicaRefOrder" aria-label="参考图使用顺序">
+              <option value="first">从第一张开始</option>
+              <option value="continuous">连续轮换（推荐）</option>
+              <option value="random">随机顺序</option>
+            </select>
+          </div>
+          <p class="hint">每个商品从首张开始、接着上个商品轮换，或随机抽图。</p>
+          <!-- 首图动作（2026-09-20 老板拍板）：默认微调；完全一样 = 09-16～09-20 的老行为（左上格照复刻图原动作） -->
+          <div class="group-title">首图动作</div>
+          <div class="polish-row">
+            <label for="m-rfp-vary"><input type="radio" name="soutuiReplicaFirstPose" value="vary" id="m-rfp-vary" checked>微调 <span class="muted">保留参考图的拍摄角度和构图，动作略作变化</span></label>
+            <label for="m-rfp-same"><input type="radio" name="soutuiReplicaFirstPose" value="same" id="m-rfp-same">完全一样 <span class="muted">第一张照复刻图的原动作</span></label>
+          </div>
+          <div class="group-title">已保存的复刻图 <span id="soutuiReplicaCount" class="muted"></span></div>
+          <div id="soutuiReplicaList" class="rep-list"></div>
+          <div class="polish-row">
+            <button type="button" id="soutuiReplicaClear" class="btn-polish">清空复刻图</button>
+            <span id="soutuiReplicaStatus" class="polish-status"></span>
+          </div>
+        </section>
+
+        <!-- 「上传方式」（不建文件夹/素材直接抓/平台AI生图）已并入上方「图片生成」单选 -->
+
+      </section>
+
+      <!-- ===== 搜推视频（2026-07-20 从「搜推素材」拆出的独立面板。注意「搜推文案来源」开关留在搜推图文面板，但对图文+视频都生效）===== -->
+      <section class="settings-panel" id="panel-soutui-video">
+        <h1 class="panel-title">搜推视频</h1>
+
+        <section class="card" data-premium="true">
+          <h2>搜推视频 </h2>
+          <!-- 2026-07-20 老板拍板：视频来源置顶+文案直白化（值 ai/existing_only/prefer_existing 不变，老存档照读）；
+               AI 相关设置全部收进 #soutuiVideoAiSub 子块，只在会 AI 生成的档位（AI 生成视频 / 先主图后AI）展开，
+               选「主图视频」整块隐藏。显隐接线见 options.js syncSoutuiVideoSourceUI -->
+          <div class="field">
+            <div class="row-line"><b>视频来源</b>
+              <select id="soutuiVideoSource">
+                <option value="ai">AI 生成视频</option>
+                <option value="existing_only">商品已有的主图视频（不扣点）</option>
+                <option value="prefer_existing">优先使用已有主图视频，无视频时用 AI 生成</option>
+              </select>
+            </div>
+            <p class="hint" style="margin-top:6px;">AI 视频按生成条数计费；直接使用已有主图视频不收生成积分。</p>
+          </div>
+          <div class="opt">
+            <div class="opt-body">
+              <button type="button" id="videoUncertainReview">处理待核实的视频提交</button>
+              <p class="hint">先停止插件任务，再核对网站创作历史和账单。只有确认没有任务、没有扣点的记录才能解除拦截；已有任务请从历史中继续处理。</p>
+              <div id="videoUncertainEntries"></div>
+            </div>
+          </div>
+          <div id="soutuiVideoAiSub" class="opt-sub-indent" style="display:none;">
+            <div class="field">
+              <div class="row-line"><b>视频模型</b>
+                <!-- 2026-07-31 grok 整体下线、执行层切 Omni(谷歌产线)；存档键名当时留着做兼容。
+                     2026-09-08 老板拍板「把 Grok 这个名字清掉」：设置键统一为 'omni' / 'veo'，
+                     omni 档直接发 omni-video-flash（后端 video_engines 本来就有这一档）。
+                     老存档 'grok' / 'grok-1.5' 由 SoutuiVideoPipe.normalizeVideoModel 就地迁成 'omni'
+                     —— 两者执行层本来就都是 Omni、出同一条片，顾客的选择一个都不丢。
+                     计价不变：生产 DB 实查 grok 与 omni 行单价都是 1，后端 _grok_units 同返 15/18。 -->
+                <!-- 2026-09-08 老板拍板：**主推引擎换 Veo**（成本 $0.36 vs Omni $0.85）。veo 排第一项＝新装/未设时的默认。
+                     ⛔ 只换默认，不撤能力：omni-高品质 仍在选框里，顾客随时切回（需要 10 秒或非竖版时就得切）。
+                     ⚠ veo 固定 8 秒·只出 9:16 竖版，时长/比例框对它不生效（选中时 options.js 会锁掉并换说明文案）。
+                     ⚠ 露肤的上身图会被 Veo 稳定拒（退点），商品图/平铺图能出——内衣类目建议手动切回 omni。 -->
+                <select id="soutuiVideoModel">
+                  <option value="">正在读取后台模型…</option>
+                </select>
+                <span id="videoCatalogHint" class="hint"></span>
+                <span id="videoRuntimeHint" class="hint" style="display:block"></span>
+              </div>
+              <!-- 每条实际合计点数：随引擎/时长/擦文案实时算（2026-07-19 客服审计 B2 立；
+                   2026-07-21 起去文案免费并进 grok 提示词，擦开/擦关同价，此行主要防以后再加收费项时数字对不上） -->
+              <p class="hint" id="soutuiVideoPointsHint" style="margin-top:6px;"></p>
+              <!-- 2026-09-14 老板：「AI 照着哪张商品图生成」做成可选（此前钉死主图 1、不可改）。勾法/轮替与搜推图文那项一致。
+                   ★ 光合视频没有自己的一份——guanghe_video_grok.ghVideoSettings 直读同一个键 soutuiVideoRefImgSlots，
+                     一处设置两边生效；光合面板（#panel-guanghe）的视频提示词卡里另有一行说明。
+                   视频线没有白底图档（那条预取链只在图文线）。运行时：content.js videoRefImgBase64（搜推）/ guanghe_video_grok pickRefImageUrl（光合）。 -->
+              <div class="opt" style="margin-top:8px;">
+                <div class="opt-body" style="width:100%;">
+                  <label class="opt-main"><b>选择用于生成视频的商品图</b></label>
+                  <div class="opt-sub">选择多张时按顺序使用；缺图时先找另一比例的同一张图，仍无图则使用主图 1。光合与商品视频共用。</div>
+                  <div class="row-line" style="margin-top:8px;">
+                    <label for="soutuiVideoRefImgPriority"><b>参考主图优先比例</b></label>
+                    <select id="soutuiVideoRefImgPriority">
+                      <option value="3:4">优先 3:4</option>
+                      <option value="1:1">优先 1:1</option>
+                    </select>
+                  </div>
+                  <div style="margin-top:6px; display:flex; gap:14px; flex-wrap:wrap;">
+                    <label style="display:flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" name="soutuiVideoRefImgSlot" value="1" checked>主图 1</label>
+                    <label style="display:flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" name="soutuiVideoRefImgSlot" value="2">主图 2</label>
+                    <label style="display:flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" name="soutuiVideoRefImgSlot" value="3">主图 3</label>
+                    <label style="display:flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" name="soutuiVideoRefImgSlot" value="4">主图 4</label>
+                    <label style="display:flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" name="soutuiVideoRefImgSlot" value="5">主图 5</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <div class="row-line"><b>时长</b>
+                <!-- value 保留 6/10（存档与后端计费档兼容）；文字按 Omni 实际出片标注：
+                     6秒档 Omni 最低出 8 秒（多送不少收），2026-07-31 grok 下线切 Omni。
+                     2026-07-31 调价后两档 15/18 点，「按6秒档收」这类内部口径不再写给顾客看，
+                     单价由下方「每条合计点数」动态行显示。默认改 10 秒：只有 ≥9 秒才吃淘宝
+                     主图视频 9~30 秒流量加持，且两档在高瑞同价 ¥0.65、10 秒档毛利更高。 -->
+                <select id="soutuiVideoDuration">
+                  <option value="5">5 秒</option><option value="6">6 秒</option><option value="7">7 秒</option><option value="8">8 秒</option><option value="9">9 秒</option><option value="10">10 秒</option><option value="11">11 秒</option><option value="12">12 秒</option><option value="13">13 秒</option><option value="14">14 秒</option><option value="15">15 秒</option>
+                </select>
+                <!-- 2026-09-08：veo 成主推引擎后，框里的「10 秒」会骗人（veo 固定 8 秒）。
+                     选 veo 时把 select 藏掉、显示这一行真实值。⛔ select 的 value 一字不动。 -->
+                <span id="soutuiVideoDurationVeo" class="hint" hidden>8 秒（veo 固定，不可改）</span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="row-line"><b>视频比例</b>
+                <!-- 2026-07-31 老板拍板取消 9:16：搜推槽收它，但商品主图视频只有 1:1 / 3:4 两个比例位
+                     （mtop 推荐接口只返回 mainImages_1_1 / mainImages_3_4），9:16 的片发不进主图视频。
+                     3:4 是两处通吃的唯一竖版比例。生产全历史 412 条视频任务全是 3:4、9:16 零使用，取消零影响。
+                     存档选过 9:16 的一律归 3:4（见 content.js 存档闸 + guanghe_video_grok.ghVideoSettings）。
+                     恢复 9:16 时把这行加回来：<option value="9:16">9:16 竖屏</option> -->
+                <select id="soutuiVideoRatio">
+                  <option value="3:4">3:4</option><option value="1:1">1:1</option><option value="9:16">9:16</option><option value="16:9">16:9</option>
+                </select>
+                <span id="soutuiVideoRatioVeo" class="hint" hidden>9:16 竖版（veo 固定，不可改）</span>
+              </div>
+              <p class="hint" id="soutuiVideoRatioHint" style="margin-top:6px;">3:4 可用于搜推视频和商品视频。</p>
+            </div>
+            <div class="opt">
+              <input type="checkbox" id="soutuiVideoErase">
+              <div class="opt-body">
+                <label class="opt-main" for="soutuiVideoErase"><b>生成视频时去除主图营销文字</b>（免费；文字较多时可能有残留）</label>
+              </div>
+            </div>
+            <div class="field" style="margin-top:14px;">
+              <p class="subtitle">视频提示词（选填）</p>
+              <textarea id="soutuiVideoExtraPrompt" maxlength="200" rows="2" placeholder="留空时，AI 根据商品图自动编写视频要求；识图失败时使用预设要求"></textarea>
+              <!-- AI 润色（2026-08-15）：网页版同款、免费不扣点；这句词整批视频共用 → 后端走无图整批语境润色 -->
+              <div class="polish-row">
+                <button type="button" id="soutuiVideoExtraPromptPolish" class="btn-polish">润色提示词</button>
+                <span id="soutuiVideoExtraPromptPolishStatus" class="polish-status"></span>
+              </div>
+              <details id="soutuiVideoActionWordsDetail" style="margin-top:6px;">
+                <summary style="cursor:pointer; color:#888; font-size:13px; padding:6px 0;">未填写提示词时如何生成</summary>
+                <details class="quiet-help"><summary>自动提示词说明</summary><p class="hint">未填写时，AI 根据商品图编写动作和镜头要求：有人物时加入自然展示动作，无人物时展示商品细节，并要求保留人物和商品特征。</p></details>
+                <p class="hint" style="margin-top:6px;">识图失败时，按商品品类使用以下预设动作：<br>
+                  · <b>内衣 / 文胸 / 家居服 / 睡衣</b> → 模特轻微转身展示，发丝衣摆轻飘，镜头缓推，柔光<br>
+                  · <b>床品 / 四件套 / 家纺</b> → 镜头缓缓掠过推近，布料随微风起伏，柔光质感<br>
+                  · <b>裙装 / 女装 / 上衣 / 外套</b> → 模特自然走动转身，裙摆飘动，镜头缓推微环绕<br>
+                  · <b>美妆 / 护肤</b> → 镜头缓慢环绕轻推，柔和光影流动，突出细节<br>
+                  · <b>其他品类</b> → 镜头缓慢推近，柔光，商品稳定展示，无剧烈晃动<br>
+                  预设要求会保留原图人物；原图无人时仅展示商品。</p>
+                <p class="hint" style="margin-top:6px;">填写后以你的提示词为准。</p>
+              </details>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="field">
+              <div class="row-line"><b>每个商品最多上传几个视频</b>
+                <select id="recommendVideoMax">
+                  <option value="0">不限（填满视频空位）</option>
+                  <option value="1" selected>1 个</option>
+                  <option value="2">2 个</option>
+                  <option value="3">3 个</option>
+                  <option value="4">4 个</option>
+                  <option value="5">5 个</option>
+                </select>
+              </div>
+              <p class="hint" style="margin-top:6px;">仅补充视频空位；选择「不限」时填满所有空位。</p>
+            </div>
+          </div>
+
+          <!-- 2026-08-10: 必须放在 #soutuiVideoAiSub 外面 —— 那个子块在「主图视频」档整块 display:none，
+               放进去开关会消失；我们要的是置灰+说明（接线见 options.js syncSoutuiVideoSourceUI）。 -->
+          <div class="group">
+            <div class="opt" id="soutuiVideoFromTagRow">
+              <input type="checkbox" id="soutuiVideoFromTag" checked>
+              <div class="opt-body">
+                <label class="opt-main" for="soutuiVideoFromTag"><b>先处理推荐商品</b></label>
+                <div class="opt-sub">优先处理推荐商品，再补齐全店。</div>
+              </div>
+            </div>
+            <p class="hint" id="soutuiVideoFromTagOffHint" style="margin-top:6px; display:none;">当前视频来源不按推荐标签处理。</p>
+
+            <!-- 主图视频同步（2026-09-23 老板拍板）：搜推视频发成功后的后续动作，所以放在【搜推视频】这一页，
+                 不是光合页（09-24 老板真机反馈：原来误插在光合面板，在搜推视频页根本找不到）。默认关——会往买家看得见的门面位发布 -->
+            <div class="opt" style="margin-top:14px;">
+              <input type="checkbox" id="soutuiMainVideo">
+              <div class="opt-body">
+                <label class="opt-main" for="soutuiMainVideo"><b>搜推视频发布后，同步到商品视频</b></label>
+                <div class="opt-sub">同步到商品视频空位，不额外扣点；最多 5 条。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </section>
+
+      <!-- ===== 光合素材（整合：① 搜推同步发 ② 独立生图·自定义 ③ 发布数据）2026-07-07 ===== -->
+      <section class="settings-panel" id="panel-guanghe">
+        <h1 class="panel-title">光合素材</h1>
+        <p class="hint" style="margin:-4px 0 10px;">可复用搜推生成的图片发布，不额外扣点；也可从「光合素材」单独生成图片，按生图规则扣点。</p>
+
+        <!-- ① 搜推同步：soutuiGuanghePic（从搜推面板挪来；仍随全局「保存设置」存 settings.soutuiGuanghePic） -->
+        <section class="card">
+          <h2><svg class="ico"><use href="#i-leaf"/></svg>① 复用搜推素材（不额外扣点）</h2>
+          <!-- 2026-09-10 老板要求：加新店铺风控提示。用 callout.note（琥珀提醒条）比灰色 hint 显眼，这是「别开」的准入劝退 -->
+          <div class="callout note" style="margin:0 0 12px;"><div class="callout-body">⚠️ <b>新店铺发布可能受限</b>，请谨慎开启自动同步。</div></div>
+          <div class="opt">
+            <input type="checkbox" id="soutuiGuanghePic">
+            <div class="opt-body">
+              <label class="opt-main" for="soutuiGuanghePic"><b>搜推图片生成后，同步发布光合图文</b></label>
+              <div class="opt-sub">复用AI 生成的搜推图片，配文案并关联商品后发布到光合，不额外扣点。发布篇数由下方选项决定。</div>
+            </div>
+          </div>
+          <!-- 2026-07-20 老板拍板：单品发几帖两档，嫁接在同步开关下——开关开了才显示（显隐见 options.js syncGuanghePicSubUI）。
+               值只在「香蕉多组生成」的品上体现差异：单组品两档行为一样都是 1 帖 -->
+          <div id="guanghePicModeSub" class="opt-sub-indent" style="display:none;">
+            <div class="opt">
+              <input type="radio" name="soutuiGuanghePicMode" value="single" id="m-gpm-single" checked>
+              <div class="opt-body">
+                <label class="opt-main" for="m-gpm-single"><b>只发一篇</b></label>
+                <div class="opt-sub">每个商品发布 1 篇，使用 9 张图片。每天最多 100 篇。</div>
+              </div>
+            </div>
+            <div class="opt">
+              <input type="radio" name="soutuiGuanghePicMode" value="per_group" id="m-gpm-group">
+              <div class="opt-body">
+                <label class="opt-main" for="m-gpm-group"><b>图片多时分成多篇</b></label>
+                <div class="opt-sub">每篇最多 9 张，27 张图片会分成 3 篇；每篇各占 1 篇发布额度。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 视频同步（2026-07-27 老板拍板）：与上面图文那条各开各的，不嫁接。默认关——会往光合发内容 + 吃同一个日额度 -->
+          <div class="opt" style="margin-top:14px;">
+            <input type="checkbox" id="soutuiGuangheVideo">
+            <div class="opt-body">
+              <label class="opt-main" for="soutuiGuangheVideo"><b>搜推 AI 视频发布后，同步发布光合视频</b></label>
+              <div class="opt-sub">复用已有视频，不额外扣点。图文、视频共用每日 100 篇额度。</div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ② 独立生图·自定义提示词+参考图（2026-07-07，镜像搜推那套；note 为后端真默认只读） -->
+        <section class="card">
+          <h2><svg class="ico"><use href="#i-leaf"/></svg>② 单独生成光合图片（扣点）</h2>
+          <p class="hint" style="margin-bottom:10px;">以下设置仅用于单独生成光合图片；复用搜推图片时沿用搜推设置。</p>
+          <div class="opt">
+            <input type="checkbox" id="guanghe45Split">
+            <div class="opt-body">
+              <label class="opt-main" for="guanghe45Split"><b>每个商品分两篇发布（4 张 + 5 张）</b></label>
+              <div class="opt-sub">将每个商品的 9 张图分成两篇，分别使用 4 张和 5 张图片，配不同文案。每个商品占 2 篇额度，每天最多处理 50 个商品。</div>
+            </div>
+          </div>
+          <div class="opt">
+            <div class="opt-body" style="width:100%;">
+              <label class="opt-main" style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="guangheUseReference"><b>参考图 / 出图要求</b>（选填）
+              </label>
+              <div class="opt-sub">上传参考图或填写出图要求，如「背景统一纯白」。同一次生成的图片共用，只影响图片，不影响发布文案；未开启时由 AI 自动生成。</div>
+              <div id="guangheRefBlock" style="display:none; margin-top:8px;">
+                <!-- 默认提示词中文对照已隐藏（2026-08-05 老板拍板：内部措辞不给顾客看；原块 git 可捞） -->
+                <div style="display:flex; gap:12px; align-items:stretch;">
+                  <!-- 左：参考图上传（照搜推那个 drop-zone）-->
+                  <input type="file" id="guangheRefImageFile" accept="image/*" style="display:none;">
+                  <div id="guangheRefImageBox" title="上传参考图（选填）"
+                       style="flex:0 0 92px; width:92px; height:92px; border:1.5px dashed #cbd2dd; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; background:#fafbfc; position:relative; overflow:hidden;">
+                    <span id="guangheRefImagePlus" style="font-size:22px; color:#68707d; line-height:1;">+</span>
+                    <span id="guangheRefImageLabel" style="font-size:12px; color:#68707d; margin-top:3px; text-align:center; line-height:1.3;">参考图</span>
+                    <img id="guangheRefImagePreview" alt="" style="display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+                    <button type="button" id="guangheRefImageRemove" title="移除参考图"
+                            style="display:none; position:absolute; top:3px; right:3px; width:18px; height:18px; line-height:16px; text-align:center; border:none; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; cursor:pointer; font-size:13px; padding:0;">×</button>
+                  </div>
+                  <!-- 右：自定义提示词 + AI 润色钮（竖列贴框，与搜推同排版，08-15 排版返工同一刀） -->
+                  <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+                    <textarea id="guangheExtraPrompt" maxlength="200"
+                              placeholder="例如：背景统一纯白、突出蕾丝细节、模特微笑。最多 200 字；使用参考图时，此处要求不生效。"
+                              style="width:100%; box-sizing:border-box; resize:vertical; min-height:92px; padding:8px;"></textarea>
+                    <!-- AI 润色（2026-08-15）：网页版同款、免费不扣点；这句词整批共用 → 后端走无图整批语境润色 -->
+                    <div class="polish-row">
+                      <button type="button" id="guangheExtraPromptPolish" class="btn-polish">润色提示词</button>
+                      <span id="guangheExtraPromptPolishStatus" class="polish-status"></span>
+                    </div>
+                  </div>
+                </div>
+                <!-- 参考图避坑提示（2026-07-31，与搜推同一套文案；后端提示词函数两边共用，毛病也一样） -->
+                <div style="margin-top:8px; padding:9px 11px; background:rgba(230,162,60,.08); border:1px solid rgba(230,162,60,.35); border-radius:8px; font-size:12px; color:#e6a23c; line-height:1.8;">
+                  ⚠️ <b>参考图选择建议</b>（减少商品款式被参考图影响）
+                  <div style="color:var(--ink); opacity:.9; margin-top:4px;">
+                    · 优先选择不含人物和其他服装的街景、房间或影棚背景<br>
+                    · 如含模特，尽量选择服装简单、无醒目图案和标志的图片<br>
+                    · 避免要求照搬参考模特，以免商品款式被参考服装影响<br>
+                    · 仅参考背景时，无需额外描述模特或服装<br>
+                    · 发布前检查作为封面的首图，确认商品款式正确
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 话题选择（2026-07-29 老板拍板）：不占 ①②③ 编号——它对上面两种方式都生效，不是第三种发法。
+             留空 = 挂官方推荐第一个 = 老行为零回归；实现见 guanghe_helper.searchTopicByKeyword（视频）/ guanghe_pic_helper 同名函数（图文）
+             ★ 2026-09-10 老板要求点明「网页版也走这里」：网页版结果页那两颗「上传到光合图文 / 同步到光合视频」
+               推过来的帖子，最终也是这两个 helper 发的（manifest 里各只注册一次 = 光合发布页唯一那条链），
+               所以照样吃这个关键词。网页版【没有】自己的话题设置，别去那边找。 -->
+        <section class="card">
+          <h2><svg class="ico"><use href="#i-leaf"/></svg>光合发布话题（含网页版同步内容）</h2>
+          <p class="hint" style="margin-bottom:10px;">选择光合发布时关联的话题。图文、视频和从网页版同步的内容共用此设置。</p>
+          <div class="opt">
+            <div class="opt-body" style="width:100%;">
+              <label class="opt-main" for="guangheTopicKeyword"><b>话题关键词</b>（选填）</label>
+              <div class="opt-sub" data-settings-help="填写关键词后，使用搜索到的第一个话题；留空或未搜到时，使用官方推荐的第一个话题。建议填写具体词语，季节性话题需及时更新。">按关键词选话题，留空则用官方推荐。</div>
+              <input type="text" id="guangheTopicKeyword" maxlength="20"
+                     placeholder="例如：内衣、夏日内衣、无痕内衣。留空时使用推荐话题"
+                     style="width:100%; box-sizing:border-box; margin-top:8px; padding:8px;">
+            </div>
+          </div>
+        </section>
+
+        <!-- 光合视频 · 提示词（2026-09-01 老板拍板补上）
+             以前光合视频一直借用「搜推视频」那句（guanghe_video_grok.js 直读 soutuiVideoExtraPrompt），
+             设置页里根本找不到 —— 老板就是在这儿发现缺的。
+             ★ 留空＝沿用搜推那句，不是"没提示词"：直接拆开会让老用户的光合视频
+               突然回落品类动作词、出图风格默默变了。 -->
+        <section class="card">
+          <h2><svg class="ico"><use href="#i-video"/></svg>光合视频 · 提示词和配乐</h2>
+          <p class="settings-essential-note">商品图和比例沿用「搜推视频」；下方提示词只影响光合视频。</p>
+          <p class="hint" style="margin-bottom:8px;">
+            仅用于光合视频。留空时使用「搜推视频」中的提示词；
+            填写后仅用于光合视频，不影响搜推视频。
+          </p>
+          <!-- 2026-09-14 老板点名要在这里讲清楚：光合视频「照着哪张商品图生成」没有自己的一份，同步搜推视频那项
+               （同一个存档键 soutuiVideoRefImgSlots，guanghe_video_grok.ghVideoSettings 直读）。 -->
+          <p class="hint" style="margin-bottom:8px;">
+            <b>照着哪张商品图生成</b>（主图 1~5）：<b>同步「搜推视频」面板里那一项</b>，一处设置两边生效，这里不另设。
+            主图比例偏好也沿用「搜推视频」设置。勾了多张时光合按商品顺序轮着用；缺图时先找另一比例的同一张图，仍无图则使用主图 1。
+          </p>
+          <textarea id="guangheVideoExtraPrompt" maxlength="200"
+                    placeholder="留空时沿用搜推视频要求。可填写：模特缓缓转身展示背面。最多 200 字"
+                    style="width:100%; box-sizing:border-box; resize:vertical; min-height:72px; padding:8px;"></textarea>
+          <div class="polish-row">
+            <button type="button" id="guangheVideoExtraPromptPolish" class="btn-polish">润色提示词</button>
+            <span id="guangheVideoExtraPromptPolishStatus" class="polish-status"></span>
+          </div>
+          <div class="opt" style="margin-top:14px;">
+            <input type="checkbox" id="guangheVideoMusic" checked>
+            <div class="opt-body">
+              <label class="opt-main" for="guangheVideoMusic"><b>发布光合视频时自动配音乐</b></label>
+              <div class="opt-sub">从光合音乐列表靠前的歌里随机选 1 首。关闭后不再配歌，只对之后新发的视频生效。</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ③ 发布数据（挪到最下） -->
+        <section class="card">
+          <h2><svg class="ico"><use href="#i-leaf"/></svg>光合发布数据</h2>
+          <div id="guangheCurrentShop" class="hint" style="margin-bottom:6px;"></div>
+          <div id="guanghePublishedCount" style="margin:8px 0;font-size:13px;"></div>
+          <input type="text" id="guangheSearch" placeholder="按商品名或 ID 搜索…" class="guanghe-search-input">
+          <div id="guanghePublishedList" class="guanghe-published-list"></div>
+          <div style="margin-top:12px;">
+            <button id="btnGuangheReset" class="danger-link"><svg class="ico ico-sm"><use href="#i-trash"/></svg>重置当日清单</button>
+          </div>
+          <p class="hint" style="margin-top:8px;">清单跨午夜自动清空，无需手动维护</p>
+        </section>
+      </section>
+
+      <!-- ===== 白底图素材 ===== -->
+      <section class="settings-panel" id="panel-material">
+        <h1 class="panel-title">白底图素材</h1>
+
+        <section class="card">
+          <h2>商品排序</h2>
+          <div class="opt sort-row">
+            <div class="opt-body">
+              <div class="row-line"><label for="whiteBgSortBy"><b>白底图商品排序</b></label>
+                <select id="whiteBgSortBy"></select>
+              </div>
+              <div class="opt-sub" data-settings-help="扫全店时按所选顺序处理白底图。选择「保持页面当前顺序」时不调整排序；自定义商品 ID 按输入顺序处理。">用于全店任务；指定商品按输入顺序处理。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>白底图获取方式</h2>
+
+          <div class="opt">
+            <input type="radio" name="whiteBgSourceMethod" value="ai_generate" id="m-wbai" checked>
+            <div class="opt-body">
+              <label class="opt-main" for="m-wbai"><b>AI 生成白底图</b>（推荐）</label>
+              <div class="opt-detail" data-method-detail="ai_generate">
+                <p class="hint">使用最后一个颜色规格的图片，无图时改用主图 1。AI 去除模特、衣架和阴影，生成 800×800 白底图。积分以后台配置为准；使用前请登录生图平台。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="opt">
+            <input type="radio" name="whiteBgSourceMethod" value="image_space_size" id="m-wbsize">
+            <div class="opt-body">
+              <label class="opt-main" for="m-wbsize"><b>从图片空间按尺寸查找</b></label>
+              <div class="opt-detail" data-method-detail="image_space_size" style="display:none;">
+                <p class="subtitle">商品规格图的查找尺寸</p>
+                <p class="hint">按查找顺序填写图片尺寸，用逗号隔开。系统优先使用排在前面的尺寸。</p>
+                <textarea id="targetSizes" rows="2" style="margin-top:6px;">1300x1300,1500x1500,1440x1440,1000x1000,800x800</textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="opt">
+            <input type="radio" name="whiteBgSourceMethod" value="detail_main_image" id="m-wbmain">
+            <div class="opt-body">
+              <label class="opt-main" for="m-wbmain"><b>使用详情页主图</b>（直接读取商品主图）</label>
+              <div class="opt-detail" data-method-detail="detail_main_image" style="display:none;">
+                <div class="row-line">主图位置:
+                  <label><input type="radio" name="whiteBgMainImagePos" value="first" checked> 首图</label>
+                  <label><input type="radio" name="whiteBgMainImagePos" value="last"> 最后一张</label>
+                  <label><input type="radio" name="whiteBgMainImagePos" value="custom"> 指定位置：<input type="number" id="whiteBgMainImageN" min="-99" max="99" value="1" style="width:60px"></label>
+                </div>
+                <p class="hint">输入 1 表示第一张，-1 表示最后一张；不能填 0</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="opt">
+            <input type="radio" name="whiteBgSourceMethod" value="detail_sku_image" id="m-wbsku">
+            <div class="opt-body">
+              <label class="opt-main" for="m-wbsku"><b>使用详情页商品规格图</b>（按颜色规格选择，自动排除营销图）</label>
+              <div class="opt-detail" data-method-detail="detail_sku_image" style="display:none;">
+                <div class="row-line">商品规格位置：
+                  <label><input type="radio" name="whiteBgSkuImagePos" value="first"> 第一个规格</label>
+                  <label><input type="radio" name="whiteBgSkuImagePos" value="last" checked> 最后一个规格</label>
+                  <label><input type="radio" name="whiteBgSkuImagePos" value="custom"> 指定位置：<input type="number" id="whiteBgSkuImageN" min="-99" max="99" value="-1" style="width:60px"></label>
+                </div>
+                <p class="hint">输入 1 表示第一个规格，-1 表示最后一个；不能填 0</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </section>
+
+      <!-- ===== 场景图（2026-07-20 从「白底图素材」拆出的独立面板）===== -->
+      <section class="settings-panel" id="panel-scene">
+        <h1 class="panel-title">场景图</h1>
+
+        <section class="card">
+          <h2>商品排序</h2>
+          <div class="opt sort-row">
+            <div class="opt-body">
+              <div class="row-line"><label for="sceneSortBy"><b>场景图商品排序</b></label>
+                <select id="sceneSortBy"></select>
+              </div>
+              <div class="opt-sub" data-settings-help="扫全店时按所选顺序处理场景图。选择「保持页面当前顺序」时不调整排序；自定义商品 ID 按输入顺序处理。">用于全店任务；指定商品按输入顺序处理。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>场景图生成方式</h2>
+          <div class="opt"><input type="radio" name="sceneMethod" value="banana_pro" id="m-scene-banana" checked><div class="opt-body"><label class="opt-main" for="m-scene-banana"><b>AI 场景图</b></label><div class="opt-sub">根据商品主图生成生活场景图，积分以后台配置为准。</div></div></div>
+          <div class="opt"><input type="radio" name="sceneMethod" value="taobao_ai" id="m-scene-tbai"><div class="opt-body"><label class="opt-main" for="m-scene-tbai"><b>淘宝自带 AI</b></label><div class="opt-sub">使用淘宝 AI 将白底图生成场景图，不扣点；商品需已有白底图。</div></div></div>
+        </section>
+
+      </section>
+
+      <!-- ===== 生成图保存（2026-07-20 从「白底图素材」拆出的独立面板）===== -->
+      <section class="settings-panel" id="panel-archive">
+        <h1 class="panel-title">生成图 / 视频保存</h1>
+
+        <section class="card">
+          <h2>本地备份</h2>
+          <div class="opt">
+            <input type="checkbox" id="localArchiveEnabled">
+            <div class="opt-body">
+              <label class="opt-main" for="localArchiveEnabled"><b>自动下载生成的图片</b></label>
+              <div class="opt-sub" data-settings-help="生成的图片默认保存到浏览器下载目录下的素材文件夹；在下面的「保存目录」里选过文件夹后，就改存到你选的目录。服务器保留期限以网站提示为准，请及时保存；本地文件可长期保留。">默认存浏览器下载目录；选了保存目录就存到那里。</div>
+            </div>
+          </div>
+          <!-- 2026-09-14 老板：视频也要能自动存 —— 与图各一个开关；搜推视频 / 光合视频 / 主图视频的 AI 成片都走同一个取片口 -->
+          <div class="opt">
+            <input type="checkbox" id="localArchiveVideoEnabled">
+            <div class="opt-body">
+              <label class="opt-main" for="localArchiveVideoEnabled"><b>自动下载生成的视频</b></label>
+              <div class="opt-sub">生成的视频保存到同一目录，按商品 ID 分文件夹；不保存淘宝上已有的视频。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>保存目录</h2>
+          <div class="opt">
+            <div class="opt-body">
+              <div class="opt-main"><b>自己选一个文件夹存图 / 视频</b></div>
+              <div class="opt-sub" id="archiveDirName">当前：浏览器下载目录（默认）</div>
+            </div>
+          </div>
+          <p class="hint" data-settings-help="点「选择目录…」挑一个文件夹（比如 D:\生成素材）。选完后生成图/视频直接写进这个文件夹，按「日期 / 商品ID」分好子目录，不再堆在浏览器下载目录里。浏览器重启后如果提示授权过期，回来重新点一次即可。">选完后图 / 视频直接写进该文件夹，按「日期 / 商品ID」分好子目录。</p>
+          <button type="button" id="archiveDirPick" class="secondary">选择目录…</button>
+          <button type="button" id="archiveDirReset" class="secondary">恢复默认</button>
+          <span id="archiveDirStatus" class="hint" role="status"></span>
+        </section>
+      </section>
+
+      <!-- ===== 新品孵化（2026-08-19 老板要求：报名开始日期提前几天可改，原来写死 5 天）===== -->
+      <section class="settings-panel" id="panel-xinpin">
+        <h1 class="panel-title">新品孵化</h1>
+
+        <section class="card">
+          <h2><svg class="ico"><use href="#i-calendar"/></svg>报名开始日期 </h2>
+          <div class="opt">
+            <div class="opt-body">
+              <label class="opt-main" for="xinpinStartOffsetDays"><b>活动开始日期：今天起 <input type="number" id="xinpinStartOffsetDays" min="1" max="7" step="1" value="5" style="width:60px"> 天后</b></label>
+              <div class="opt-sub" data-settings-help="填写 1～7 天。例如填 5，优先报名 5 天后开始的活动；名额已满则顺延。修改后请保存设置。">可填 1～7 天；名额已满时顺延。</div>
+            </div>
+          </div>
+          <label class="opt">
+            <input type="checkbox" id="xinpinFallbackToLatest" checked>
+            <div class="opt-body">
+              <div class="opt-main"><b>无合适日期时，改选最晚可报日期</b></div>
+              <div class="opt-sub" data-settings-help="开启后，如果设定日期及之后都无法报名，就改选当前可报名的最远一天。关闭后，遇到这种情况直接跳过该商品，不报名。修改后请保存设置。">无合适日期时，开启则改选，关闭则跳过。</div>
+            </div>
+          </label>
+        </section>
+      </section>
+
+      <!-- 「运行与容错」设置面板已下线（单商品失败自动跳过、连续 10 次失败自动暂停，锁死 options.js DEFAULTS） -->
+
+      <!-- ===== 多任务挂机（2026-08-05 由「挂机模式」改名） ===== -->
+      <section class="settings-panel" id="panel-taskmode">
+        <h1 class="panel-title">多任务挂机</h1>
+
+        <section class="card">
+          <h2>挂机时别打扰我</h2>
+          <div class="opt">
+            <input type="checkbox" id="minimizedAntifreezeEnabled" checked>
+            <div class="opt-body">
+              <label class="opt-main" for="minimizedAntifreezeEnabled"><b>浏览器最小化后继续运行任务</b><span class="settings-effect-tag">立即生效</span></label>
+              <div class="opt-sub">窗口最小化或被遮挡时，帮助任务继续运行；卡住时可能唤回窗口。修改后立即保存，仅对当前浏览器配置生效。</div>
+              <div class="opt-sub" id="minimizedAntifreezeStatus" role="status"></div>
+            </div>
+          </div>
+          <div class="opt">
+            <input type="checkbox" id="noStealFocus">
+            <div class="opt-body">
+              <label class="opt-main" for="noStealFocus"><b>不要把浏览器窗口切到最前面</b><span id="noStealFocusTag"></span></label>
+              <div class="opt-sub" id="noStealFocusMacNote" title="仅限苹果电脑，且仅在未开启上方设置时使用。开启后减少将浏览器切到前台，可将窗口放在其他桌面或窗口后方；请勿最小化或切走任务标签页。任务卡住时仍可能唤回窗口。">仅限 Mac，且未开启上方设置时可用。请勿最小化或切走任务标签页；卡住时可能唤回窗口。</div>
+              <div class="opt-sub" id="noStealFocusWinNote" style="display:none">此项仅限苹果电脑。Windows 请使用上方「浏览器最小化后继续运行任务」。未开启或未生效时，窗口被遮挡或最小化可能使任务变慢，插件会将窗口唤回。</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="task-mode" class="card">
+          <h2><svg class="ico"><use href="#i-list-check"/></svg>多任务挂机</h2>
+          <p class="task-mode-desc">勾选要执行的功能，并拖动调整顺序。点击面板「多任务挂机」立即执行，也可设置每天定时执行；浏览器需保持打开。面板右上角的「小窗」可缩小任务窗口。</p>
+
+          <div class="task-row">
+            <label for="taskModeDailyTime">每天自动执行时间：</label>
+            <input type="time" id="taskModeDailyTime">
+            <button type="button" id="taskModeClearTime" class="btn-link-small">清除</button>
+            <span class="inline-hint">留空 = 不定时，只手动执行</span>
+          </div>
+
+          <div class="task-row">
+            <label>执行顺序（勾选功能，拖动 ⋮⋮ 排序）：</label>
+            <ul id="taskModeModuleList" class="task-module-list">
+              <!-- 由 options.js 动态生成 li -->
+            </ul>
+            <p class="form-hint">建议将搜推图文和搜推视频一起执行。全部功能已开放。<br>
+              右侧填写每项功能最多处理的商品数，留空表示不限。白底图、透明图和场景图分别计数；搜推视频按商品数计数，每个商品的视频条数由上方设置决定。<br>
+              达到数量后，会先完成已开始生成并扣点的商品，实际数量可能略多。<br>
+              搜推图文会完成已开始生成和扣点的商品后再停止。因此，这里即使填 2 个，最终处理数量也可能超过 2 个。</p>
+          </div>
+
+          <div class="task-row">
+            <label for="taskModeTotalQuota">本轮最多处理：</label>
+            <input type="number" id="taskModeTotalQuota" class="task-total-quota" min="1" max="9999" step="1" placeholder="不限">
+            <span class="inline-hint">个商品（合计有数量限制的功能）。达到后，本轮不再启动后续功能；留空表示不限。<br>
+              趋势提报、卖点维护、新品孵化和光合素材不计入本轮商品总数。</span>
+          </div>
+
+          <!-- 2026-08-18 老板：「这里不需要多一个保存按钮，就共用一个总的保存按钮就行」
+               → 挂机配置改由底部那颗「保存设置」一起存（options.js: saveTaskModeNow）。
+               「恢复默认」留着——它不是保存，是清空整份挂机配置。 -->
+          <div class="task-row task-mode-actions">
+            <button type="button" id="taskModeReset" class="btn-link-small">恢复默认</button>
+            <span id="taskModeSaveStatus" class="form-hint"></span>
+          </div>
+        </section>
+      </section>
+
+      <!-- ===== 历史日志 ===== -->
+      <section class="settings-panel" id="panel-logs">
+        <h1 class="panel-title">历史日志</h1>
+        <section class="card">
+          <h2 class="pl-tabs">
+            <button type="button" class="pl-tab on" id="plTabLog"><svg class="ico"><use href="#i-history"/></svg>常规日志</button>
+            <button type="button" class="pl-tab" id="plTabProg"><svg class="ico"><use href="#i-list-check"/></svg>进度日志</button>
+          </h2>
+          <div id="plPaneLog">
+            <p class="hint" style="margin-bottom:10px;" data-settings-help="保留最近约 5000 行运行日志，超出后替换最早记录。排查问题时，可复制相关日志发给客服。">保留最近约 5000 行日志，可复制或导出。</p>
+            <div class="log-toolbar">
+              <button id="logRefresh" type="button" class="link-btn"><svg class="ico ico-sm"><use href="#i-refresh"/></svg>刷新</button>
+              <button id="logCopy" type="button" class="link-btn"><svg class="ico ico-sm"><use href="#i-copy"/></svg>复制全部</button>
+              <button id="logExport" type="button" class="link-btn"><svg class="ico ico-sm"><use href="#i-download"/></svg>导出日志</button>
+              <button id="logClear" type="button" class="danger-link"><svg class="ico ico-sm"><use href="#i-trash"/></svg>清空</button>
+            </div>
+            <div id="logHistoryMeta" class="hint" style="margin:0 0 6px;"></div>
+            <pre id="logHistoryArea" class="log-area"></pre>
+          </div>
+          <div id="plPaneProg" hidden>
+            <div class="pl-bar">
+              <div class="pl-days" id="plDays"></div>
+              <input type="text" class="pl-q" id="plQ" placeholder="搜商品 ID" autocomplete="off" spellcheck="false">
+              <span class="pl-sp"></span>
+              <span class="hint" id="plMeta"></span>
+              <button id="plRefresh" type="button" class="link-btn"><svg class="ico ico-sm"><use href="#i-refresh"/></svg>刷新</button>
+              <button id="plExport" type="button" class="link-btn"><svg class="ico ico-sm"><use href="#i-download"/></svg>导出</button>
+              <button id="plClear" type="button" class="danger-link"><svg class="ico ico-sm"><use href="#i-trash"/></svg>清空</button>
+            </div>
+            <div class="pl-sum" id="plSum"></div>
+            <div class="pl-list" id="plList"></div>
+          </div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 全局底栏：一颗「保存设置」存全部——主设置(跨多个分类的字段) + 多任务挂机配置
+       (2026-08-18 老板拍板合并，原来挂机那段有自己的保存按钮，现已删) -->
+  <div class="actions">
+    <button id="btnSave" class="primary">保存设置</button>
+    <button id="btnClose" class="secondary">关闭</button>
+    <span id="saveStatus"></span>
+  </div>
+
+  <script src="task_mode_storage.js"></script>
+  <script src="platform_entry.js"></script>
+  <script src="guanghe_storage.js"></script>
+  <script src="soutui_ai_util.js"></script>
+  <script src="ref_image_file.js"></script>
+  <!-- 搜推视频计点纯函数（零 chrome/DOM 依赖）：设置页的「每条合计点数」直接复用 videoPlanPoints，
+       不在 options.js 里另抄一份价表——抄了必然改一处漏一处 -->
+  <script src="video_action_words.js"></script>
+  <script src="video_runtime_policy.js"></script>
+  <script src="soutui_video_pipe.js"></script>
+  <!-- 平台 HTTP 客户端（2026-08-15）：三个自定义提示词框的「AI 润色」直连后端（免费接口），
+       不绕 background——options 页与后台同权限（cookies/host），少一层消息转发 -->
+  <script src="platform_client.js"></script>
+  <script src="wx_alert.js"></script>
+  <script src="f88_seeding_util.js"></script>
+  <script src="run_log_archive.js"></script>
+  <script src="progress_journal.js"></script>
+  <script src="focus_policy.js"></script>
+  <script src="f88_kuaimaitong_util.js"></script>
+  <script src="f88_kuaimaitong_editor.js"></script>
+  <script src="extension_video_catalog.js"></script>
+  <script src="run_log_store.js"></script>
+  <script src="options.js?v=20261110-ratio-explicit"></script>
+  <script src="mcp_settings.js"></script>
+  <script src="archive_dir_save.js"></script>
+  <script src="archive_dir_settings.js"></script>
+<script src="site_config.js"></script>
+<script src="guard_ui.js"></script>
+<script src="plugin_theme.js"></script>
+<script src="account_service_config.js"></script>
+<script src="account_panel.js"></script>
+<script src="settings_presentation.js?v=20261110-ratio-explicit"></script>
+<script src="ui_select.js"></script>
+</body>
+</html>

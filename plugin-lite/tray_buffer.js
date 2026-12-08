@@ -1,0 +1,1 @@
+(function(f){"use strict";function r(t){const n=e=>"push:"+e;return{async put(e,a){await t.set(n(e),a||[])},async resolve(e,a){const s=(await t.get(n(e))||[]).find(u=>u&&u.token===a);return s?s.dataUrl:null},async drop(e){await t.del(n(e))}}}const o={createTrayBuffer:r};typeof module<"u"&&module.exports&&(module.exports=o),f.createTrayBuffer=r})(typeof self<"u"?self:this);

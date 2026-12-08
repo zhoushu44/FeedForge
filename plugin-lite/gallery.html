@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" data-ui-view="gallery">
+<head>
+<link rel="icon" href="icons/workspace48.png" type="image/png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>素材管理 · 素材工作台</title>
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="ui_system.css">
+  <link rel="stylesheet" href="frontend_theme.css">
+</head>
+<body>
+  <!-- 顶栏：返回功能面板(侧栏内 location.href 切回 popup.html) + 图筐计数 + 抓图小块（开面板即自动「抓图中」，点一下停）+ ＋本地 / 清空 -->
+  <header class="topbar">
+    <button id="backToPanel" class="btn btn-ghost" title="返回素材填充功能面板">← 功能面板</button>
+    <div class="brand"><span class="brand-ico"><img src="icons/icon48.png" width="24" height="24" alt=""></span>图筐 <span id="count" class="count">0</span></div>
+    <div class="topbar-actions">
+      <button id="startPick" class="grab-mini" title="点一下开始/结束抓图">抓图</button>
+      <button id="pickLocal" class="btn">＋本地</button>
+      <input type="file" id="localFile" accept="image/*" multiple hidden>
+      <button id="clearAll" class="btn btn-ghost">清空</button>
+    </div>
+  </header>
+
+  <!-- 操作条·置顶：处理（AI改图/裁剪/加文案/高清放大）+ 上淘宝（换主图/传图片空间），不用滚到底就能点 -->
+  <div class="toolbar">
+    <div class="proc-actions">
+      <button id="aiGenSel" class="ticon ai" title="AI 改图：没选图→开自由生图首页；选了图→把选中的当参考图带进自由生图"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21l15 -15l-3 -3l-15 15l3 3"/><path d="M15 6l3 3"/><path d="M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"/><path d="M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"/></svg></span>AI改图</button>
+      <button id="cropSel" class="ticon idle" title="尺寸裁剪"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v10a1 1 0 0 0 1 1h10"/><path d="M5 8h10a1 1 0 0 1 1 1v10"/></svg></span>裁剪</button>
+      <button id="captionSel" class="ticon idle" title="加文案"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l3 0"/><path d="M14 20l7 0"/><path d="M6.9 15l6.9 0"/><path d="M10.2 6.3l5.8 13.7"/><path d="M5 20l6 -16l2 0l7 16"/></svg></span>加文案</button>
+      <button id="upscaleSel" class="ticon idle" title="高清放大"><span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></svg></span>高清放大</button>
+    </div>
+    <div class="tbar-div"></div>
+    <div class="actions">
+      <button id="swapOpen" class="btn btn-primary">换主图 ▸</button>
+      <button id="spaceOpen" class="btn btn-primary">传图片空间 ▸</button>
+    </div>
+    <div class="actions-status"><span id="swapProgress" class="progress"></span><span id="spaceProgress" class="progress"></span></div>
+  </div>
+
+  <!-- 图区·在下面拿最大高度：抓到的图自动按比例排序，独立滚动 -->
+  <section class="stage">
+    <div class="stage-hd">抓图 · 自动按比例排序<span class="stage-sub">点角标选第几张 · 拖动也可换序 · ×=移除（图筐里的图换主图/传空间都用）</span></div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty">点上面「抓图」，去网页上挑 / 拖图加入；或「＋本地」。</p>
+  </section>
+
+  <!-- 换主图弹窗 -->
+  <div id="swapModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-hd">换主图</div>
+      <input id="swapLink" class="input" placeholder="贴自家商品链接或商品ID">
+      <p class="hint">把 1:1×5 / 3:4×5 / 2:3×1 各比例<b>前几张按顺序</b>替换上去（在图区拖动调序、点序号设主图、×移除不要的）。</p>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="swapModal">取消</button>
+        <button id="swapRun" class="btn btn-primary">换主图 ▸</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 传图片空间弹窗 -->
+  <div id="spaceModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-hd">传图片空间<span class="stage-sub">图筐里的图全部传，逐张命名</span></div>
+      <input id="spaceFolder" class="input" placeholder="目标文件夹（留空=全部图片）">
+      <div id="spaceList" class="space-list"></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close="spaceModal">取消</button>
+        <button id="spaceRun" class="btn btn-primary">传图片空间 ▸</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="grab_util.js"></script>
+  <script src="gallery_logic.js"></script>
+  <script src="crop_geom.js"></script>
+  <script src="crop_box.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

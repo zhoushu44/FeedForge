@@ -1,0 +1,596 @@
+{
+  "action": {
+    "default_icon": {
+      "16": "icons/workspace16.png",
+      "48": "icons/workspace48.png",
+      "128": "icons/workspace128.png"
+    },
+    "default_title": "搜推图文·自建版 v15"
+  },
+  "background": {
+    "service_worker": "background_mcp_loader.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "guanghe_inject.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/*",
+        "https://myseller.taobao.com/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "all_frames": true,
+      "js": [
+        "beforeunload_bypass.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/*",
+        "https://myseller.taobao.com/*"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "js": [
+        "crypto-compat.js",
+        "image_naming.js",
+        "material_worker_owner.js",
+        "cursor.js",
+        "captcha_pause_util.js",
+        "soutui_ai_util.js",
+        "soutui_ledger_util.js",
+        "banana_pipeline.js",
+        "fetch_pool_util.js",
+        "f88_tryon_util.js",
+        "video_action_words.js",
+        "video_runtime_policy.js",
+        "soutui_video_pipe.js",
+        "mainvideo_util.js",
+        "video_diag.js",
+        "guanghe_pic_util.js",
+        "xhs_note_util.js",
+        "sleep_tick_util.js",
+        "focus_diag.js",
+        "refocus_policy.js",
+        "frozen_brake.js",
+        "business/flows/soutui-guanghe.js",
+        "business/basic/content.js",
+        "business/scene/content.js",
+        "business/soutui-images/content.js",
+        "business/guanghe/content.js",
+        "business/soutui-video/content.js",
+        "business/main-video/content.js",
+        "content.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/*",
+        "https://myseller.taobao.com/home.htm/material-center/material-management*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "all_frames": true,
+      "js": [
+        "soutui_ai_util.js",
+        "soutui_ledger_util.js",
+        "iframe_helper.js"
+      ],
+      "matches": [
+        "https://market.m.taobao.com/*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "all_frames": true,
+      "js": [
+        "sku_backfill_frame.js"
+      ],
+      "matches": [
+        "https://market.m.taobao.com/*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "all_frames": true,
+      "js": [
+        "click_viewport_util.js",
+        "soutui_helper.js",
+        "keyboard_fill.js",
+        "soutui_video_helper.js"
+      ],
+      "matches": [
+        "https://huodong.taobao.com/*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "cursor.js",
+        "trend_submit.js"
+      ],
+      "matches": [
+        "https://myseller.taobao.com/*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "sku_backfill_inject.js"
+      ],
+      "matches": [
+        "https://myseller.taobao.com/home.htm/SellManage/on_sale_skucenter*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "js": [
+        "sku_backfill_util.js",
+        "sku_backfill_api.js",
+        "sku_backfill_page.js"
+      ],
+      "matches": [
+        "https://myseller.taobao.com/home.htm/SellManage/on_sale_skucenter*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "banana_pipeline.js",
+        "f88_tryon_util.js",
+        "f88_seeding_util.js",
+        "f88_soutui_util.js",
+        "f88_soutui.js"
+      ],
+      "matches": [
+        "https://myseller.taobao.com/home.htm/quality-pulse/product-management*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "image_naming.js",
+        "f88_autofill_util.js",
+        "f88_tryon_util.js",
+        "f88_seeding_util.js",
+        "f88_tryon.js"
+      ],
+      "matches": [
+        "https://myseller.taobao.com/home.htm/quality-pulse/product-decoration*",
+        "https://myseller.taobao.com/home.htm/quality-pulse/express-product-decoration*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "crypto-compat.js",
+        "captcha_pause_util.js",
+        "scene_image_util.js",
+        "scene_material_adapter.js",
+        "scene_market.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/material-center/material-management*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "all_frames": true,
+      "js": [
+        "image_naming.js",
+        "guanghe_storage.js",
+        "guanghe_pic_util.js",
+        "guanghe_helper.js"
+      ],
+      "matches": [
+        "https://huodong.taobao.com/wow/z/guang/*",
+        "https://creator.guanghe.taobao.com/page/unify/creation-tool/batch-publish*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "material_tending_util.js",
+        "material_tending.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/new-product-operation/home/MaterialTending*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "fill_progress_panel.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/material-center/material-management*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "soutui_cleanup_inject.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/material-center/material-management*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "js": [
+        "soutui_imgsrc_inject.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/material-center/material-management*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "js": [
+        "soutui_ai_util.js",
+        "soutui_ledger_util.js",
+        "soutui_cleanup.js",
+        "soutui_daily_report.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/material-center/material-management*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "sucai_video_slot.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/material-center/material-management*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "guanghe_video_slot.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/material-center/material-management*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "soutui_video_slot.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/material-center/material-management*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "soutui_pic_slot.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/material-center/material-management*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "guanghe_pic_slot.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/material-center/material-management*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "captcha_pause_util.js",
+        "xinpin_incubate.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/new-product-operation/home*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "xinpin_series_inject.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/new-product-operation/home*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "js": [
+        "xinpin_series_util.js",
+        "xinpin_series.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/new-product-operation/home*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "captcha_pause_util.js",
+        "follow_ops_util.js",
+        "follow_ops_dom.js",
+        "follow_ops.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/Subscription/generator/*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "all_frames": true,
+      "js": [
+        "captcha_watcher.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/*",
+        "https://myseller.taobao.com/*",
+        "https://huodong.taobao.com/*",
+        "https://creator.guanghe.taobao.com/*",
+        "https://market.m.taobao.com/*",
+        "https://quick.taobao.com/*",
+        "https://item.upload.taobao.com/*",
+        "https://sell.publish.tmall.com/*",
+        "https://detail.tmall.com/*",
+        "https://item.taobao.com/*",
+        "https://login.taobao.com/*",
+        "https://login.tmall.com/*",
+        "https://h5api.m.taobao.com/*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "image_naming.js",
+        "tmall_main_image_pusher.js"
+      ],
+      "matches": [
+        "https://sell.publish.tmall.com/tmall/publish.htm*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "ad_modal_dismisser.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/*",
+        "https://myseller.taobao.com/*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "quick_mtop_inject.js"
+      ],
+      "matches": [
+        "https://quick.taobao.com/videostudio/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "js": [
+        "cursor.js",
+        "guanghe_pic_util.js",
+        "quick_video_helper.js"
+      ],
+      "matches": [
+        "https://quick.taobao.com/videostudio/*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "platform_entry.js",
+        "fission_grab_util.js",
+        "fission_grab_bridge.js"
+      ],
+      "matches": [
+        "https://gaoxing.meifannao.cn/*",
+        "https://bugaoxing.meifannao.cn/*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "fission_grab_util.js",
+        "fission_sku_util.js",
+        "fission_grab_reader.js"
+      ],
+      "matches": [
+        "https://sell.publish.tmall.com/tmall/publish.htm*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "crypto-compat.js",
+        "image_naming.js",
+        "fission_publish_util.js",
+        "kuanhao_util.js",
+        "title_optimizer.js",
+        "fission_sku_backfill.js",
+        "single_fission_monitor.js",
+        "keyboard_fill.js",
+        "push_pusher.js"
+      ],
+      "matches": [
+        "https://sell.publish.tmall.com/tmall/publish.htm*",
+        "https://sell.publish.tmall.com/tmall/success.htm*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "crypto-compat.js",
+        "image_naming.js",
+        "fission_publish_util.js",
+        "kuanhao_util.js",
+        "title_optimizer.js",
+        "fission_sku_backfill.js",
+        "fission_desc_util.js",
+        "single_fission_monitor.js",
+        "keyboard_fill.js",
+        "push_pusher_taobao.js"
+      ],
+      "matches": [
+        "https://item.upload.taobao.com/sell/v2/*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "image_naming.js",
+        "space_uploader.js"
+      ],
+      "matches": [
+        "https://myseller.taobao.com/*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "platform_entry.js",
+        "fission_grab_button.js"
+      ],
+      "matches": [
+        "https://detail.tmall.com/item.htm*",
+        "https://item.taobao.com/item.htm*",
+        "https://sell.publish.tmall.com/tmall/publish.htm*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "all_frames": true,
+      "js": [
+        "guanghe_pic_util.js",
+        "guanghe_pic_helper.js"
+      ],
+      "matches": [
+        "https://huodong.taobao.com/wow/z/guang/gg_publish/gg-picture*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "xhs_note_util.js",
+        "xhs_note_helper.js"
+      ],
+      "matches": [
+        "https://ark.xiaohongshu.com/app-note/publish*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "xhs_note_util.js",
+        "xhs_note_batch.js"
+      ],
+      "matches": [
+        "https://ark.xiaohongshu.com/app-note/note-list*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "detail_seed_slot.js"
+      ],
+      "matches": [
+        "https://qn.taobao.com/home.htm/content-center/unifiedPublishContent*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "all_frames": true,
+      "js": [
+        "seed_pic_helper.js"
+      ],
+      "matches": [
+        "https://huodong.taobao.com/wow/z/guang/gg_publish/qianniu-article-m*"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "f88_kuaimaitong_util.js",
+        "f88_kuaimaitong_publish.js",
+        "f88_kuaimaitong_api.js",
+        "f88_kuaimaitong_api_main.js",
+        "f88_kuaimaitong_query.js"
+      ],
+      "matches": [
+        "https://*.superboss.cc/supplier/prod/center*",
+        "https://*.superboss.cc/supplier/index*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "js": [
+        "crypto-compat.js",
+        "f88_kuaimaitong_util.js",
+        "f88_kuaimaitong_dom.js",
+        "f88_kuaimaitong_api_rpc.js",
+        "f88_kuaimaitong_page.js"
+      ],
+      "matches": [
+        "https://*.superboss.cc/supplier/prod/center*",
+        "https://*.superboss.cc/supplier/index*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "精简版 v15：搜推图文自动填充；45组注入；童装锁儿童；兼容 r2 图床无扩展名直链+候选兜底",
+  "host_permissions": [
+    "<all_urls>",
+    "http://127.0.0.1:8000/*"
+  ],
+  "icons": {
+    "16": "icons/workspace16.png",
+    "48": "icons/workspace48.png",
+    "128": "icons/workspace128.png"
+  },
+  "manifest_version": 3,
+  "name": "搜推图文·自建版 v15",
+  "options_ui": {
+    "open_in_tab": true,
+    "page": "options.html"
+  },
+  "permissions": [
+    "activeTab",
+    "alarms",
+    "cookies",
+    "debugger",
+    "downloads",
+    "notifications",
+    "power",
+    "scripting",
+    "sidePanel",
+    "storage",
+    "tabs",
+    "unlimitedStorage",
+    "webNavigation",
+    "webRequest",
+    "userScripts"
+  ],
+  "short_name": "搜推图文",
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "update_url": "https://st.86969678.xyz/update.xml",
+  "version": "1.1.24",
+  "version_name": "1.1.24"
+}

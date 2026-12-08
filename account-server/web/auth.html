@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 搜推图文</title>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="page-auth" data-auth-mode="login">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/"><span class="brand-mark">搜</span>搜推图文</a>
+    <span class="spacer"></span>
+    <a class="btn btn-ghost btn-sm" href="/">← 返回首页</a>
+  </div>
+</header>
+
+<main class="wrap auth-wrap">
+  <section class="auth-aside">
+    <span class="tag">服务器端模型 · 密钥不出服务器</span>
+    <h1 data-mode-only="login">一个账号<br>管住所有点数</h1>
+    <h1 data-mode-only="register">注册一个账号<br>点数和记录都在这儿</h1>
+    <p class="muted" data-mode-only="login">登录后插件会自动同步余额。换电脑、重装插件都只是重新登录一次，点数和记录都在账号上。</p>
+    <p class="muted" data-mode-only="register">用 QQ / 163 等常用邮箱收验证码即可注册，注册完直接登录。生成成功的任务才扣点，失败自动退回。</p>
+    <p class="gift-line gone" data-mode-only="register" id="register-gift">注册即送 <b data-gift="points">3150</b> 点 —— 约 <b data-gift="sets">70</b> 套搜推图文（7 天 × 每天 10 套），直接进余额，不用领、不过期。</p>
+    <ul class="auth-points">
+      <li>按次扣点，生成成功才计费</li>
+      <li>失败自动退回，明细随时可查</li>
+      <li>插件里不保存密码与模型密钥</li>
+    </ul>
+  </section>
+
+  <section class="card card-pad auth-card">
+    <div class="auth-tabs" role="tablist" aria-label="登录或注册">
+      <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="login-form">登录</button>
+      <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="register-form">注册</button>
+    </div>
+
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+
+    <form id="login-form" novalidate>
+      <label class="field">
+        <span>邮箱</span>
+        <input type="email" name="email" autocomplete="username" placeholder="you@example.com" required>
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input type="password" name="password" autocomplete="current-password" placeholder="至少 8 位" required>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">登录</button>
+    </form>
+
+    <form id="register-form" novalidate>
+      <label class="field">
+        <span>邮箱</span>
+        <input type="email" name="email" autocomplete="username" placeholder="QQ号@qq.com" required>
+        <p class="hint" id="email-hint" role="status" aria-live="polite"></p>
+      </label>
+      <div class="field">
+        <span>邮箱验证码</span>
+        <div class="code-row">
+          <input type="text" name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 位数字" required>
+          <button class="btn" type="button" id="send-code">发送验证码</button>
+        </div>
+      </div>
+      <label class="field">
+        <span>设置密码</span>
+        <input type="password" name="password" autocomplete="new-password" placeholder="至少 8 位" required>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">注册并登录</button>
+      <p class="hint">仅支持 QQ、Foxmail、163、126、Yeah、新浪、搜狐、Gmail 邮箱。注册只用于账号与计费，不会用于其他地方。遇到问题联系 <a href="mailto:913812273@qq.com">913812273@qq.com</a>。</p>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="brand"><span class="brand-mark">搜</span>搜推图文</span>
+    <span class="spacer"></span>
+    <a href="/">首页</a>
+    <a href="/console">控制台</a>
+    <span>© <span id="year">2026</span> 搜推图文</span>
+  </div>
+</footer>
+
+<script src="/auth.js" defer></script>
+</body>
+</html>

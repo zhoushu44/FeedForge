@@ -1,0 +1,57 @@
+# ============================================================
+# 密钥与配置：绝对不能进仓库
+# ============================================================
+# CRX 签名私钥。泄露 = 别人可以用同一个扩展 ID 给你的所有客户推"更新"，
+# 而且没法撤销（扩展 ID 是被策略钉死的）。这把钥匙只能留在本机 + 离线备份。
+tools/keys/
+*.pem
+*.key
+
+# 线上环境变量（服务器 /opt/soutui-account/app.env 才有，仓库里只放 example）
+app.env
+.env
+.env.*
+
+# ============================================================
+# 构建产物：可以由源码重新生成，不进版本库
+# ============================================================
+# 用 tools/pack-plugin.py 打 zip、tools/crx_pack.mjs 打 crx 与 update.xml
+account-server/web/download/plugin.zip
+account-server/web/download/plugin.crx
+account-server/web/download/version.json
+account-server/web/download/update.xml
+
+# ============================================================
+# tools/ 只发布产品管线真正需要的脚本
+# ============================================================
+# 其余是本地一次性探针（cdp-*、probe-*、deploy-and-* 等），
+# 里面硬编码了服务器 root 密码和后台管理员账号，一律不发布。
+tools/*
+!tools/pack-plugin.py
+!tools/crx_pack.mjs
+!tools/crx_verify.py
+!tools/deploy_ssh.py
+!tools/安装更新策略.ps1
+
+# ============================================================
+# 本地临时目录
+# ============================================================
+tmp-cmds/
+artifacts/
+.deploy-backup/
+.server-orig/
+
+# ============================================================
+# 截图 / 日志 / 编辑器
+# ============================================================
+/site-*.png
+/cdp-*.png
+/tmp-*.png
+harness-out.txt
+harness-err.txt
+tmp-ports.cjs
+*.bak-archive
+node_modules/
+.vscode/
+.DS_Store
+Thumbs.db

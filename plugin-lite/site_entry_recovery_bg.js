@@ -1,0 +1,1 @@
+chrome.webNavigation.onErrorOccurred.addListener(t=>{self.PlatformEntry&&self.PlatformEntry.recover(t).then(r=>{if(self.SiteNetworkDiagRecordEntryAttempt)return self.SiteNetworkDiagRecordEntryAttempt(t,r)}).catch(r=>console.warn("[platform-entry]",r.message))},PlatformEntry.navigationFilter());

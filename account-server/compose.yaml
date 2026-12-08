@@ -1,0 +1,20 @@
+services:
+  account:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Set a public HTTPS origin}
+      DEMO_BILLING: '0'
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-0}
+    ports:
+      - '127.0.0.1:18000:8000'
+    volumes:
+      - accounts:/data
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8000/healthz').then(r=>{if(!r.ok)process.exitCode=1},()=>{process.exitCode=1})"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  accounts:

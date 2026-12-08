@@ -1,0 +1,36 @@
+# Linux-only private installation. Bind directly to loopback; do not publish a Docker port.
+services:
+  account:
+    build: .
+    restart: unless-stopped
+    init: true
+    network_mode: host
+    # SMTP and gateway credentials live in app.env (mode 0600) beside this file.
+    env_file:
+      - app.env
+    environment:
+      HOST: ${ACCOUNT_HOST:-0.0.0.0}
+      PORT: ${ACCOUNT_PORT:-18457}
+      # The plugin loads from a https page, so this must be the https origin.
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://st.86969678.xyz}
+      # Kept while users migrate off the bare IP; drop it once the domain is the only entry.
+      PUBLIC_ORIGIN_ALIASES: ${PUBLIC_ORIGIN_ALIASES:-http://45.205.27.41:18457}
+      DATA_DIR: /data
+      DB_PATH: /data/account.sqlite
+      MODEL_KEY_FILE: /data/model-config.key
+      # Signs the credential-free download links handed to the plugin; must stay
+      # on the same volume as the database.
+      ASSET_LINK_KEY_FILE: /data/asset-links.key
+      DEMO_BILLING: '0'
+      ALLOW_REGISTRATION: '1'
+      # Encrypts nothing, but keeps pending sign-up codes unreadable in a database copy.
+      EMAIL_CODE_KEY_FILE: /data/email-codes.key
+    volumes:
+      - accounts:/data
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:'+process.env.PORT+'/healthz').then(r=>{if(!r.ok)process.exitCode=1},()=>{process.exitCode=1})"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+volumes:
+  accounts:

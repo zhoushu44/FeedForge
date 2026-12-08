@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理后台 · 搜推图文</title>
+<link rel="stylesheet" href="/admin.css">
+<script src="/admin.js" defer></script>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="side" id="side">
+    <a class="side-brand" href="/"><span class="brand-mark" aria-hidden="true">搜</span><span class="brand-text">搜推图文</span></a>
+    <nav class="side-nav" id="side-nav" aria-label="后台导航">
+      <a class="side-link" href="#/overview" data-view="overview">
+        <span class="side-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.6" y="3.6" width="7" height="7" rx="2"/><rect x="13.4" y="3.6" width="7" height="7" rx="2"/><rect x="3.6" y="13.4" width="7" height="7" rx="2"/><rect x="13.4" y="13.4" width="7" height="7" rx="2"/></svg></span>
+        <span class="side-text">概览</span>
+      </a>
+      <a class="side-link" href="#/users" data-view="users">
+        <span class="side-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.9 20c1.3-3.5 4-5.3 7.1-5.3s5.8 1.8 7.1 5.3"/></svg></span>
+        <span class="side-text">用户</span>
+      </a>
+      <a class="side-link" href="#/orders" data-view="orders">
+        <span class="side-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.2 3.6h11.6v16.8l-2.9-1.9-2.9 1.9-2.9-1.9-2.9 1.9z"/><path d="M9.2 8.6h5.6M9.2 12.4h5.6"/></svg></span>
+        <span class="side-text">订单</span>
+      </a>
+      <a class="side-link" href="#/review" data-view="review">
+        <span class="side-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.8 20 7v5.4c0 4.3-3.2 7.4-8 8.8-4.8-1.4-8-4.5-8-8.8V7z"/><path d="m8.7 12.1 2.3 2.3 4.1-4.5"/></svg></span>
+        <span class="side-text">待核对</span>
+      </a>
+      <a class="side-link" href="#/models" data-view="models">
+        <span class="side-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7.2h8.4M16.6 7.2H20M4 12h3.4M11.6 12H20M4 16.8h8.4M16.6 16.8H20"/><circle cx="14.5" cy="7.2" r="2.1"/><circle cx="9.5" cy="12" r="2.1"/><circle cx="14.5" cy="16.8" r="2.1"/></svg></span>
+        <span class="side-text">模型配置</span>
+      </a>
+    </nav>
+    <div class="side-foot">
+      <a class="side-link" href="/">
+        <span class="side-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10.2 6.6 5.6 11l4.6 4.4"/><path d="M5.6 11H18.4"/></svg></span>
+        <span class="side-text">返回账号中心</span>
+      </a>
+      <button class="side-link side-toggle" id="side-toggle" type="button" aria-expanded="true" aria-label="收起或展开导航">
+        <span class="side-ico toggle-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.4 6.4 8.8 12l5.6 5.6"/></svg></span>
+        <span class="side-text">收起</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="work">
+    <header class="top">
+      <div class="top-title">
+        <p class="crumb" id="crumb">管理后台 / 概览</p>
+        <h1 id="page-title">概览</h1>
+      </div>
+      <div class="top-actions">
+        <span class="who" id="who"></span>
+        <button class="btn" id="reload" type="button">刷新</button>
+      </div>
+    </header>
+
+    <p class="notice" id="notice" role="status" aria-live="polite">正在验证管理员权限…</p>
+
+    <div class="gate" id="gate" hidden>
+      <p id="gate-text">需要管理员权限</p>
+      <a class="btn primary" href="/login">去登录</a>
+    </div>
+
+    <main class="views" id="views">
+
+      <section class="view" id="view-overview" hidden>
+        <div class="metrics" id="metrics"></div>
+        <div class="split">
+          <section class="card">
+            <h3>最近订单</h3>
+            <p class="muted">按下单时间倒序的前 5 条。</p>
+            <div id="recent-orders"></div>
+          </section>
+          <section class="card">
+            <h3>最近用户</h3>
+            <p class="muted">用户列表前 5 条（接口未提供注册时间）。</p>
+            <div id="recent-users"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-users" hidden>
+        <section class="card">
+          <h3>新建用户</h3>
+          <p class="muted">邮箱即登录账号，密码至少 8 位。这里建号不走邮箱验证、也不受注册邮箱域名限制（企业域名、内部测试号都用这条路径），同样不发注册礼——注册礼只发给自助注册。初始点数会记成一笔调账，因此可以直接对账。</p>
+          <form class="form-grid" id="new-user" autocomplete="off">
+            <label>邮箱<input id="new-email" type="email" maxlength="254" autocomplete="off" required></label>
+            <label>密码<input id="new-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+            <label>初始点数<input id="new-points" type="number" min="0" max="1000000" step="1" value="100"></label>
+            <label>管理员<input id="new-admin" type="checkbox"></label>
+            <div class="form-actions"><button class="btn primary" id="new-submit" type="submit">创建用户</button></div>
+          </form>
+          <p class="muted" id="new-user-result"></p>
+        </section>
+
+        <section class="card">
+          <h3>用户列表</h3>
+          <p class="muted">选择一个用户，展开点数调账与该用户的任务摘要。</p>
+          <div id="users"></div>
+          <div class="pages" id="users-pages"></div>
+        </section>
+
+        <div id="user-detail" hidden>
+          <section class="card">
+            <h3>点数调账</h3>
+            <p id="selected-user"></p>
+            <form class="form-grid" id="adjust" autocomplete="off">
+              <label>点数变化（负数扣减）<input id="delta" type="number" min="-1000000" max="1000000" step="1" required></label>
+              <label>原因<select id="reason" required>
+                <option value="">请选择</option>
+                <option value="manual_credit">人工加点</option>
+                <option value="manual_debit">人工扣点</option>
+                <option value="correction">纠错</option>
+                <option value="support">客服处理</option>
+                <option value="promotion">活动赠送</option>
+              </select></label>
+              <div class="form-actions"><button class="btn primary" id="submit-adjust" type="submit">确认并调账</button></div>
+            </form>
+            <p class="muted">调账全程留痕；扣减后余额不得小于零，正在生成的任务所占点数不会被扣走。</p>
+            <h4>调账记录</h4>
+            <div id="adjustments"></div>
+            <div class="pages" id="adjustments-pages"></div>
+          </section>
+
+          <section class="card">
+            <h3>任务摘要</h3>
+            <p class="muted">状态由客户端上报，仅用于排查，不作为计费或执行凭证。</p>
+            <div id="tasks"></div>
+            <div class="pages" id="tasks-pages"></div>
+            <div id="event-detail" hidden>
+              <h4 id="event-title">任务事件</h4>
+              <div id="events"></div>
+              <div class="pages" id="events-pages"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-orders" hidden>
+        <section class="card">
+          <h3>订单流水</h3>
+          <p class="muted">按下单时间倒序。金额为实付金额，点数在到账后计入余额。客户说付过款、这里却找不到时，先用商户单号或邮箱搜一遍。</p>
+          <form class="form-grid" id="order-search" autocomplete="off">
+            <label>单号或邮箱<input id="order-q" type="search" maxlength="120" placeholder="商户单号 / 网关交易号 / 邮箱" autocomplete="off"></label>
+            <label>状态<select id="order-status">
+              <option value="">全部</option>
+              <option value="pending">待支付</option>
+              <option value="credited">已到账</option>
+            </select></label>
+            <div class="form-actions"><button class="btn primary" id="order-find" type="submit">查询</button></div>
+          </form>
+          <p class="muted">「待支付」但客户说钱已到账：先在支付宝账单里核对金额与时间，再点该行「补单」。补单按订单原文加点（不可手改点数），同一笔只加一次。</p>
+          <div id="orders"></div>
+          <div class="pages" id="orders-pages"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-review" hidden>
+        <section class="card">
+          <h3>待核对任务</h3>
+          <p class="muted">这些任务的结果未知（超时、断线等），点数仍在预扣状态。确认上游其实已执行就选「确认扣费」，确认没执行就选「退回点数」；一单只能处理一次。</p>
+          <div id="review-list"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-models" hidden>
+        <section class="card">
+          <h3>模型与积分价格</h3>
+          <p class="muted">对话、生图、视频都在服务器上执行，插件只提交任务。密钥只写入不回显；停用后该能力在插件里立即不可用。</p>
+          <div id="model-config"></div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,2 @@
+(function(){function r(n,e,o){const t=Array.isArray(n)?n.slice():[];return t.push({t:o||Date.now(),m:String(e).slice(0,300)}),t.length>600?t.slice(t.length-600):t}function i(n){const e=new Date(n),o=(t,d)=>String(t).padStart(d||2,"0");return o(e.getHours())+":"+o(e.getMinutes())+":"+o(e.getSeconds())+"."+o(e.getMilliseconds(),3)}function c(n){return(Array.isArray(n)?n:[]).map(e=>"["+i(e.t)+"] "+e.m).join(`
+`)}const s={CAP:600,MSG_MAX:300,append:r,format:c,fmtTime:i};typeof module<"u"&&module.exports?module.exports=s:(typeof self<"u"?self:window).VideoDiag=s})();

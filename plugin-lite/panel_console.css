@@ -1,0 +1,78 @@
+/* 独立侧栏操作台皮肤；只改变呈现，不接管业务状态或事件。 */
+html[data-ui-view="popup"] {
+  --identity-bg: #f4f6f9;
+  --identity-surface: #fff;
+  --identity-raised: #f5f7fa;
+  --identity-border: #e1e6ee;
+  --identity-text: #17243a;
+  --identity-muted: #69778a;
+  --identity-accent: #245de1;
+  --identity-accent-ink: #fff;
+  color-scheme: light;
+}
+html[data-ui-view="popup"][data-theme="light"] {
+  --identity-bg: #f4f6f9; --identity-surface: #fff; --identity-raised: #f5f7fa;
+  --identity-border: #e1e6ee; --identity-text: #17243a; --identity-muted: #69778a;
+  --identity-accent: #245de1; --identity-accent-ink: #fff;
+}
+[data-ui-view="popup"] .glass-panel { padding: 0 14px 24px; max-width: 900px; }
+[data-ui-view="popup"] .plugin-header {
+  margin: 0 -14px; padding: 16px 14px 14px; background: #fff;
+  border-bottom: 1px solid #e1e6ee;
+}
+[data-ui-view="popup"] h1.title { font-size: 17px; font-weight: 800; letter-spacing: 0; }
+[data-ui-view="popup"] h1.title::before {
+  content: ""; width: 5px; height: 24px; border-radius: 3px; background: #245de1;
+}
+[data-ui-view="popup"] .current-shop-bar {
+  margin: 14px 0 12px; padding: 11px 12px; border: 1px solid #e1e6ee;
+  border-left: 3px solid #245de1; border-radius: 5px; background: #fff;
+}
+[data-ui-view="popup"] .workspace-nav {
+  display: flex; gap: 0; padding: 0; margin: 0 -14px 16px;
+  border: 0; border-bottom: 1px solid #dbe2ec; border-radius: 0; background: #fff;
+}
+[data-ui-view="popup"] .workspace-nav button {
+  position: relative; min-height: 43px; border: 0; border-radius: 0;
+  background: transparent !important; color: #69778a; font-weight: 600;
+}
+[data-ui-view="popup"] .workspace-nav button[aria-selected="true"] {
+  background: transparent !important; color: #245de1; box-shadow: inset 0 -3px #245de1;
+}
+[data-ui-view="popup"] .tool-home { counter-reset: console-section; }
+[data-ui-view="popup"] .tool-category {
+  counter-increment: console-section; margin: 0 0 12px; padding: 0 12px 5px;
+  border: 1px solid #e1e6ee; border-radius: 6px; background: #fff;
+}
+[data-ui-view="popup"] .tool-category h2,
+[data-ui-view="popup"] .tool-category h3 {
+  display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 0 9px;
+  border-bottom: 1px solid #edf0f4; color: #17243a; font-size: 13px; font-weight: 750;
+}
+[data-ui-view="popup"] .tool-category h2::before,
+[data-ui-view="popup"] .tool-category h3::before {
+  content: "0" counter(console-section); color: #245de1; font-size: 10px; font-weight: 800; letter-spacing: .06em;
+}
+[data-ui-view="popup"] .tool-card-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+[data-ui-view="popup"] .tool-card {
+  display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 7px 4px;
+  border: 0; border-bottom: 1px solid #f0f2f5; border-radius: 0;
+  background: #fff; color: #25334a; box-shadow: none; text-align: left;
+}
+[data-ui-view="popup"] .tool-card:last-child { border-bottom: 0; }
+[data-ui-view="popup"] .tool-card:hover { background: #f4f7ff; color: #245de1; transform: none; }
+[data-ui-view="popup"] .tool-card::after { content: "↗"; margin-left: auto; color: #9ba8b8; font-size: 14px; }
+[data-ui-view="popup"] .tool-card-icon { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 5px; background: #edf3ff; color: #245de1; }
+[data-ui-view="popup"] .tool-automation {
+  margin: 0 0 14px; padding: 12px; border: 1px solid #cad8f5;
+  border-radius: 6px; background: #f3f7ff;
+}
+[data-ui-view="popup"] .tool-back { border-radius: 5px; }
+[data-ui-view="popup"] .task-current-section,
+[data-ui-view="popup"] .task-diagnostics-section { border-radius: 6px; }
+[data-ui-view="popup"] :focus-visible { outline: 2px solid #245de1; outline-offset: 2px; }
+@media (max-width: 320px) {
+  [data-ui-view="popup"] .glass-panel { padding-left: 10px; padding-right: 10px; }
+  [data-ui-view="popup"] .plugin-header, [data-ui-view="popup"] .workspace-nav { margin-left: -10px; margin-right: -10px; }
+  [data-ui-view="popup"] .plugin-header { padding-left: 10px; padding-right: 10px; }
+}

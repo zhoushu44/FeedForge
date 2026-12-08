@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>支付结果 · 搜推图文</title>
+<meta name="description" content="支付已提交，正在确认到账；点数到账后可以在控制台查看余额与订单记录。">
+<link rel="stylesheet" href="/site.css">
+<script src="/payment-done.js" defer></script>
+</head>
+<body class="page-payment-done">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/"><span class="brand-mark">搜</span>搜推图文</a>
+    <nav class="nav-links">
+      <a href="/console">控制台</a>
+      <a href="/download/plugin.zip">下载插件</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="/console#recharge">返回控制台</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="section">
+    <div class="card card-pad stack">
+      <span class="tag">支付</span>
+      <h1>支付已提交，正在确认到账</h1>
+      <p class="muted">支付网关已受理这笔订单。到账通常只需要几秒，点数到账后控制台的余额与订单记录会同步更新。</p>
+      <p class="hint" id="redirect-hint">3 秒后自动返回控制台充值区；如果没有跳转，可以点下面的按钮。</p>
+      <div class="row">
+        <a class="btn btn-primary" href="/console#recharge">返回控制台</a>
+        <span class="small muted" id="countdown">3 秒</span>
+      </div>
+      <p class="small muted" id="trade-no">商户单号：—</p>
+      <p class="hint" id="help">如果长时间未到账，请联系 913812273@qq.com 并提供商户单号。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="brand"><span class="brand-mark">搜</span>搜推图文</span>
+    <span>电商图文与视频生产线</span>
+    <span class="spacer"></span>
+    <a href="/">首页</a>
+    <a href="/console">控制台</a>
+    <a href="mailto:913812273@qq.com">联系邮箱</a>
+    <span>© <span id="year">2026</span> 搜推图文</span>
+  </div>
+</footer>
+
+</body>
+</html>

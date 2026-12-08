@@ -1,0 +1,65 @@
+/* Studio configuration: horizontal category rail and editorial workspace. */
+[data-ui-view="settings"] body { background:#f5f7f5; padding-bottom:110px; }
+[data-ui-view="settings"] .settings-shell { display:block; min-height:100vh; }
+[data-ui-view="settings"] .settings-topbar {
+  position:relative; inset:auto; height:58px; padding:0 32px;
+  background:transparent; border:0; box-shadow:none;
+}
+[data-ui-view="settings"] .settings-nav {
+  position:sticky; inset:0 auto auto; z-index:35; width:auto; height:auto; max-height:none;
+  margin:0; padding:12px 28px; display:flex; gap:7px; overflow-x:auto; overflow-y:hidden;
+  background:#fff; border:0; border-bottom:1px solid #e1e8e2; border-radius:0; box-shadow:0 6px 24px #233d2d0a;
+}
+[data-ui-view="settings"] .settings-menu-group { display:none; }
+[data-ui-view="settings"] .nav-item {
+  flex:0 0 auto; width:auto; min-height:40px; margin:0; padding:8px 15px;
+  border:1px solid transparent; border-radius:8px; white-space:nowrap;
+  color:#5d7166; font-size:13px; font-weight:650;
+}
+[data-ui-view="settings"] .nav-item .ico { width:16px; height:16px; }
+[data-ui-view="settings"] .nav-item.active {
+  border-color:#326851; background:#326851; color:#fff; box-shadow:none; border-radius:8px;
+}
+[data-ui-view="settings"] .nav-item.active .ico { stroke:#fff; }
+[data-ui-view="settings"] .settings-content {
+  margin:0 auto; width:100%; max-width:1200px; min-width:0;
+  padding:16px 32px 80px; box-sizing:border-box;
+}
+[data-ui-view="settings"] .settings-workspace-intro {
+  position:relative; max-width:1040px; min-height:118px; margin:12px auto 28px;
+  padding:22px 28px 22px 34px; border:0; border-left:5px solid #326851;
+  border-radius:0 16px 16px 0; background:#eaf2e9;
+}
+[data-ui-view="settings"] .settings-workspace-intro h1 { margin:0; font-size:27px; letter-spacing:.02em; }
+[data-ui-view="settings"] .settings-workspace-intro p { margin-top:5px; }
+[data-ui-view="settings"] .settings-panel,
+[data-ui-view="settings"] #panel-account + .settings-panel {
+  max-width:1040px; margin:0 auto; padding:0 0 50px;
+}
+[data-ui-view="settings"] .settings-panel .card {
+  border:1px solid #e1e9e2!important; border-radius:12px!important;
+  padding:26px 30px; box-shadow:0 10px 30px #1f39230a;
+}
+[data-ui-view="settings"] .panel-title { font-size:22px; margin:0 0 16px; }
+[data-ui-view="settings"] .actions {
+  left:auto; right:24px; bottom:20px; width:auto; padding:9px;
+  border:1px solid #d8e3d9; border-radius:14px; background:#fff;
+  box-shadow:0 12px 35px #183d2624;
+}
+[data-ui-view="settings"] #openaiSettingsFields {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:18px 0;
+}
+[data-ui-view="settings"] .studio-ai-model {
+  min-width:0; padding:16px; background:#f7faf7;
+  border:1px solid #dde8df; border-radius:10px;
+}
+@media (max-width:700px) {
+  [data-ui-view="settings"] #openaiSettingsFields { grid-template-columns:minmax(0,1fr); }
+  [data-ui-view="settings"] .settings-topbar { height:50px; padding:0 16px; }
+  [data-ui-view="settings"] .settings-nav { position:sticky; top:0; margin:0; padding:8px 12px; border-radius:0; }
+  [data-ui-view="settings"] .settings-content { margin:0; width:100%; padding:10px 16px 100px; }
+  [data-ui-view="settings"] .settings-workspace-intro { padding:18px 20px; min-height:0; }
+  [data-ui-view="settings"] .settings-workspace-intro h1 { font-size:21px; }
+  [data-ui-view="settings"] .settings-panel .card { padding:20px 16px; }
+  [data-ui-view="settings"] .actions { left:12px; right:12px; bottom:12px; justify-content:flex-end; }
+}

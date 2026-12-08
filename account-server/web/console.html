@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>控制台 · 搜推图文</title>
+<meta name="description" content="搜推图文控制台：查看点数余额、选择充值套餐、跟踪支付订单与每一笔点数明细。">
+<link rel="stylesheet" href="/site.css">
+<script src="/console.js" defer></script>
+</head>
+<body class="page-console">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/"><span class="brand-mark">搜</span>搜推图文</a>
+    <nav class="nav-links">
+      <a href="/console">控制台</a>
+      <a href="/download/plugin.zip">下载插件</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="small muted" id="nav-email">加载中…</span>
+      <button class="btn btn-sm" type="button" id="logout">退出登录</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="account">
+    <header class="section-head">
+      <h2>账户</h2>
+      <p class="muted" id="account-email">加载中…</p>
+    </header>
+    <div class="card card-pad stack">
+      <div class="row">
+        <p class="price-num"><span id="balance">—</span><small id="balance-unit">点</small></p>
+        <span class="spacer"></span>
+        <a class="btn btn-sm" href="#recharge">去充值</a>
+      </div>
+      <p class="muted small" id="account-meta">加载中…</p>
+      <div class="notice" id="account-notice" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section" id="recharge">
+    <header class="section-head">
+      <h2>充值</h2>
+      <p class="muted">点数永久有效，支付完成后自动到账，不订阅、不自动续费。</p>
+    </header>
+    <div class="stack">
+      <div class="notice" id="recharge-notice" role="status" aria-live="polite"></div>
+
+      <div class="price-grid" id="packs">
+        <p class="empty">加载中…</p>
+      </div>
+
+      <div class="card card-pad stack">
+        <h3 id="paytypes-title">支付方式</h3>
+        <div class="row" id="paytypes">
+          <label class="card card-pad row is-only">
+            <input type="radio" name="paytype" value="alipay" checked>
+            <span>支付宝</span>
+            <span class="hint">扫码支付</span>
+          </label>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary btn-lg" type="button" id="pay-submit" disabled>立即支付</button>
+          <span class="hint" id="pay-hint">请选择套餐</span>
+        </div>
+      </div>
+
+      <!-- 支付浮层：点「立即支付」后直接弹出，二维码不用下翻页面去找。 -->
+      <div class="modal" id="pay-panel" hidden>
+        <div class="modal-backdrop" data-modal-close="pay-panel"></div>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+          <div class="modal-head">
+            <h3 id="pay-title">扫码支付</h3>
+            <span class="tag tag-dim" id="pay-badge">待支付</span>
+            <button class="btn btn-sm modal-close" type="button" id="pay-close" aria-label="关闭支付窗口">✕</button>
+          </div>
+          <p class="muted" id="pay-summary">—</p>
+          <div class="qr-box" id="pay-qr"></div>
+          <p class="hint">支付完成后点数会自动到账，本页会自动刷新。</p>
+          <div class="row">
+            <button class="btn btn-sm" type="button" id="pay-open">在收银台打开</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="pay-check">手动刷新</button>
+            <span class="hint" id="pay-status" aria-live="polite"></span>
+          </div>
+          <p class="hint" id="pay-order-no"></p>
+          <p class="hint">关掉这一层不影响支付，到账后余额会自动更新。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="orders">
+    <header class="section-head">
+      <h2>订单记录</h2>
+      <p class="muted">最近 50 笔充值订单，待支付的订单可以重新进入收银台完成支付。</p>
+    </header>
+    <div class="card table-wrap">
+      <table class="table" id="orders-table">
+        <thead>
+          <tr>
+            <th>时间</th>
+            <th>套餐</th>
+            <th>金额</th>
+            <th>点数</th>
+            <th>状态</th>
+            <th>支付方式</th>
+          </tr>
+        </thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+      <p class="empty" id="orders-empty">加载中…</p>
+    </div>
+  </section>
+
+  <section class="section" id="ledger">
+    <header class="section-head">
+      <h2>点数明细</h2>
+      <p class="muted">每一次点数变化都会记录来源与时间。</p>
+    </header>
+    <div class="card table-wrap">
+      <table class="table" id="ledger-table">
+        <thead>
+          <tr>
+            <th>时间</th>
+            <th>类型</th>
+            <th>变动</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-body"></tbody>
+      </table>
+      <p class="empty" id="ledger-empty">加载中…</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="brand"><span class="brand-mark">搜</span>搜推图文</span>
+    <span>电商图文与视频生产线</span>
+    <span class="spacer"></span>
+    <a href="/">首页</a>
+    <a href="#recharge">充值</a>
+    <a href="mailto:913812273@qq.com">联系邮箱</a>
+    <span>© <span id="year">2026</span> 搜推图文</span>
+  </div>
+</footer>
+
+</body>
+</html>
