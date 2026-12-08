@@ -65,8 +65,8 @@ node server.mjs
 
 ```powershell
 python tools/pack-plugin.py                 # → web/download/plugin.zip + version.json
-node tools/crx_pack.mjs                     # → web/download/plugin.crx + update.xml（用的是本机私钥）
-python tools/crx_verify.py                  # 校验签名、扩展 ID、版本是否一致
+node tools/crx_pack.mjs                     # → web/download/plugin.crx + update.xml（需要签名私钥，见安全须知）
+python tools/crx_verify.py                  # 校验签名、扩展 ID、版本是否一致（不需要私钥）
 ```
 
 发版前记得同时改 `plugin-lite/manifest.json` 的 `version` 和 `version_name`，
@@ -79,17 +79,25 @@ python tools/crx_verify.py                  # 校验签名、扩展 ID、版本�
 1. **横幅提示（已上线）**：面板定期问 `/api/version`，发现新版本就在顶部显示"有新版 v1.1.x"，
    点一下下载新 zip。用户解压覆盖 + 重新加载即可。
    ⚠️ 只有装了带 `internal_updater.js` 的版本之后才会有这个能力，第一次必须手动升级。
-2. **原生 CRX（工具链就绪）**：`update.xml` + `update_url` + 企业策略强制安装，
+2. **原生 CRX（已暂停）**：`update.xml` + `update_url` + 企业策略强制安装，
    Chrome 自己比对版本、自己下载替换，用户无感。需要管理员权限把策略写进 HKLM。
+   **当前状态：**签名私钥已删除，不会再签新包，`/update.xml` 停留在 1.1.24；
+   重启这条路要先 `node tools/crx_pack.mjs --init` 生成新密钥（新扩展 ID）。
    详见 `自动更新说明.md`。
 
 ## 安全须知
 
-- `tools/keys/plugin-key.pem` 是 **CRX 签名私钥**，已加入 `.gitignore`。它决定扩展 ID
-  （`eecpmigidbpljebokkkcnanomphfapcp`），一旦泄露，别人可以给自己的包签成同一个 ID，
-  然后通过更新通道推给所有已装客户 —— 而且这个行为没法撤销。**只留本机 + 离线备份。**
+- **CRX 签名私钥已移除。** 原来那把 `tools/keys/plugin-key.pem`（扩展 ID
+  `eecpmigidbpljebokkkcnanomphfapcp`）出于安全考虑已删除，本机与仓库里都不再存在。
+  影响：`crx_pack.mjs` 现在只能校验、不能再签发新包；**方案 C（原生 CRX 自动更新）暂停**。
+  日后要重启它，重新生成一把即可：`node tools/crx_pack.mjs --init` —— 会得到**新的扩展 ID**，
+  届时只有用策略重新安装过的客户端才认这个 ID。
+- 签名私钥一旦泄露，别人可以给自己的包签成同一个 ID、通过更新通道推给所有已装客户，
+  且无法撤销。所以它永远不进仓库（`.gitignore` 已挡 `*.pem` / `tools/keys/`）。
 - `app.env`（线上环境变量）同样不入库，仓库里只有 `app.env.example`。
 - 签完的 `plugin.crx` 是构建产物，也不入库，每次部署现打现传。
+- `tools/` 是白名单：只发布打包、CRX 校验、部署、策略安装这 5 个脚本。其余本地探针脚本
+  曾包含服务器密码与管理员账号，一律不发布；新增工具脚本需要手动在 `.gitignore` 里放行。
 
 ## 文档
 
